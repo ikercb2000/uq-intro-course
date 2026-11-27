@@ -1,0 +1,4399 @@
+
+% ============================================================
+% UPC QUANT — UNCERTAINTY QUANTIFICATION WORKSHOP
+% Beamer outline with automatic highlighted table of contents
+% ============================================================
+
+\documentclass[aspectratio=169,11pt]{beamer}
+
+% ------------------------------------------------------------
+% PACKAGES
+% ------------------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx,booktabs,array}
+\newcommand{\augiehand}{%
+	\fontencoding{T1}%
+	\fontfamily{augie}%
+	\fontseries{m}%
+	\fontshape{n}%
+	\selectfont
+}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric}
+\usepackage{hyperref}
+
+% ------------------------------------------------------------
+% BEAMER THEME AND COLOURS
+% ------------------------------------------------------------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+
+% UNIVERSITY OF BRISTOL-INSPIRED DESIGN SYSTEM
+% University red #B01C2E, based on published Bristol identity guidelines.
+% Supporting dark and bristolPale tones are adapted for screen contrast.
+\definecolor{bristolRed}{HTML}{B01C2E}
+\definecolor{bristolBurgundy}{HTML}{7E1A2A}
+\definecolor{bristolDark}{HTML}{551824}
+\definecolor{bristolAccent}{HTML}{BC3A4C}
+\definecolor{bristolPale}{HTML}{FBF0F2}
+\definecolor{bristolMuted}{HTML}{675E61}
+\definecolor{bristolStone}{HTML}{BEB9A6}
+
+% Major slide headings in university red, lower bars in burgundy.
+\setbeamercolor{structure}{fg=bristolRed}
+\setbeamercolor{local structure}{fg=bristolRed}
+\setbeamercolor{title}{fg=white,bg=bristolRed}
+\setbeamercolor{titlelike}{fg=white,bg=bristolRed}
+\setbeamercolor{frametitle}{fg=white,bg=bristolRed}
+\setbeamercolor{subtitle}{fg=white}
+\setbeamercolor{author}{fg=bristolDark}
+\setbeamercolor{institute}{fg=bristolMuted}
+\setbeamercolor{date}{fg=bristolMuted}
+\setbeamercolor{palette primary}{fg=white,bg=bristolBurgundy}
+\setbeamercolor{palette secondary}{fg=white,bg=bristolDark}
+\setbeamercolor{palette tertiary}{fg=white,bg=bristolRed}
+\setbeamercolor{section in head/foot}{fg=white,bg=bristolBurgundy}
+
+% Information boxes and alert states use muted warm red tints.
+\setbeamercolor{block title}{fg=white,bg=bristolBurgundy}
+\setbeamercolor{block body}{fg=black,bg=bristolPale}
+\setbeamercolor{block title alerted}{fg=white,bg=bristolRed}
+\setbeamercolor{block body alerted}{fg=black,bg=bristolAccent!8}
+\setbeamercolor{alerted text}{fg=bristolRed}
+\setbeamercolor{normal text}{fg=black,bg=white}
+\hypersetup{urlcolor=bristolRed,linkcolor=bristolRed}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{enumerate items}[default]
+
+\setbeamerfont{footline}{size=\tiny}
+\setbeamertemplate{footline}{%
+	\leavevmode\hbox{%
+		\begin{beamercolorbox}[
+			wd=.25\paperwidth,ht=2.5ex,dp=1ex,leftskip=.6em
+			]{palette primary}
+			Iker Caballero Bragagnini
+		\end{beamercolorbox}%
+		\begin{beamercolorbox}[
+			wd=.61\paperwidth,ht=2.5ex,dp=1ex,center
+			]{palette secondary}
+			A Primer on UQ in ML \& Finance
+		\end{beamercolorbox}%
+		\begin{beamercolorbox}[
+			wd=.14\paperwidth,ht=2.5ex,dp=1ex,
+			rightskip=.7em plus1fil
+			]{palette tertiary}
+			\hfill\insertframenumber
+		\end{beamercolorbox}%
+	}
+}
+
+\setlength{\parskip}{3pt}
+\setbeamersize{
+	text margin left=0.8cm,
+	text margin right=0.8cm
+}
+
+% ------------------------------------------------------------
+% USEFUL COMMANDS
+% ------------------------------------------------------------
+\newcommand{\plan}[1]{%
+	\vspace{.10cm}
+	\begin{block}{Planned focus}
+		\small #1
+	\end{block}
+}
+
+\newcommand{\refline}[1]{%
+	\vfill
+	\hfill{\tiny\color{bristolMuted}#1}\par
+}
+
+\newcommand{\smurl}[1]{%
+	{\scriptsize\url{#1}}
+}
+
+% ============================================================
+% AUTOMATIC HIGHLIGHTED TABLE OF CONTENTS
+% ============================================================
+
+% Numbered entries in the contents
+\setbeamertemplate{sections/subsections in toc}[sections numbered]
+
+% Current section: dark blue
+\setbeamercolor{section in toc}{
+	fg=bristolBurgundy
+}
+
+\setbeamerfont{section in toc}{
+	size=\normalsize,
+	series=\bfseries
+}
+
+% Other sections: faded grey
+\setbeamercolor{section in toc shaded}{
+	fg=bristolMuted!35
+}
+
+\setbeamerfont{section in toc shaded}{
+	size=\normalsize
+}
+
+% Automatically insert an updated contents slide
+% at the beginning of every new section.
+%
+% currentsection = highlight active section
+% show/shaded    = current visible, others faded
+%
+\AtBeginSection[]{%
+	\begin{frame}[noframenumbering]{Contents}
+		
+		\vfill
+		
+		\begin{center}
+			\begin{minipage}{0.88\textwidth}
+				
+				\tableofcontents[
+				currentsection,
+				sectionstyle=show/shaded,
+				hideallsubsections
+				]
+				
+			\end{minipage}
+		\end{center}
+		
+		\vfill
+		
+	\end{frame}
+}
+
+
+% ============================================
+% TITLE PAGE INFORMATION
+% ============================================
+
+\title[A Primer on UQ in ML \& Finance]{
+	A Primer on Uncertainty Quantification\\
+	in Machine Learning and Finance
+}
+
+\subtitle{
+	\textit{A scientific way of thinking about modelling}
+}
+
+\author{Iker Caballero Bragagnini}
+
+\institute{
+	University of Bristol\\
+	PhD in Data-Driven Engineering and Sciences
+}
+
+\date{}
+
+% ============================================
+% UNIVERSITY LOGOS
+% ============================================
+
+
+\titlegraphic{%
+	\vspace{0.15cm}
+	\begin{tabular}{@{}c@{\hspace{1.0cm}}c@{}}
+		\raisebox{-0.5\height}{%
+			\includegraphics[
+			width=3.7cm,
+			keepaspectratio
+			]{assets/UoB_RGB_24-768x222.png}%
+		}
+		&
+		\raisebox{-0.5\height}{%
+			\includegraphics[
+			height=1.6cm,
+			keepaspectratio
+			]{assets/logo-upc.png}%
+		}
+	\end{tabular}%
+}
+
+
+
+
+
+% ============================================
+% HANDWRITTEN ANNOTATIONS
+% ============================================
+% #1 = Annotation number
+% #2 = Vertical position
+% #3 = Arrow target (horizontal)
+% #4 = Text position (horizontal)
+% #5 = Rotation
+% #6 = Annotation text
+
+\definecolor{annotationred}{HTML}{000000}
+
+\newcommand{\anotacion}[6]{%
+	
+	\node[
+	font=\augiehand\fontsize{8}{14}\selectfont,
+	text=annotationred,
+	text width=4 cm,
+	align=left,
+	rotate=#5,
+	anchor=west
+	] (nota#1) at
+	([xshift=#4cm,yshift=-#2cm]
+	current page.north west)
+	{#6};
+	
+	\draw[
+	annotationred,
+	line width=0.9pt,
+	-{Stealth[length=1.7mm]}
+	]
+	(nota#1.west)
+	to[out=200,in=0]
+	([xshift=#3cm,yshift=-#2cm]
+	current page.north west);
+}
+
+
+% ============================================================
+% DOCUMENT
+% ============================================================
+
+\begin{document}
+	
+	% ------------------------------------------------------------
+	% TITLE SLIDE
+	% ------------------------------------------------------------
+	\begin{frame}[plain,noframenumbering]
+		\titlepage
+	\end{frame}
+	
+	
+	
+	
+\begin{frame}[t]{About me}
+	
+	\vspace{0.10cm}
+	
+	\begin{columns}[T,onlytextwidth]
+		
+		% ============================================
+		% LEFT COLUMN — PHOTO AND NAME
+		% ============================================
+		\begin{column}{0.29\textwidth}
+			
+			\vspace{0.45cm}
+			
+			\centering
+			
+			\begin{tikzpicture}
+				\node[
+				draw=bristolBurgundy,
+				line width=1pt,
+				rounded corners=3pt,
+				inner sep=3pt,
+				fill=white
+				] {
+					\IfFileExists{assets/Foto-Editada-Traje.jpeg}{%
+						\includegraphics[
+						width=2.9cm,
+						trim=0 0 0 6cm,
+						clip,
+						keepaspectratio
+						]{assets/Foto-Editada-Traje.jpeg}%
+					}{%
+						\begin{minipage}[c][3.4cm][c]{2.9cm}
+							\centering\scriptsize
+							\color{bristolMuted}
+							Portrait placeholder
+						\end{minipage}%
+					}
+				};
+			\end{tikzpicture}
+			
+			\vspace{0.25cm}
+			
+			{\normalsize
+				\bfseries\color{bristolBurgundy}
+				Iker Caballero\\
+				Bragagnini
+				\par
+			}
+			
+			\vspace{0.12cm}
+			
+			{\footnotesize
+				\color{bristolMuted}
+				PhD Researcher\\
+				University of Bristol
+				\par
+			}
+			
+		\end{column}
+		
+		\hfill
+		
+		% ============================================
+		% RIGHT COLUMN — PROFILE
+		% ============================================
+		\begin{column}{0.68\textwidth}
+			
+			\raggedright
+			\scriptsize
+			\setlength{\parskip}{0pt}
+			
+			% ----------------------------------------
+			% ACADEMIC BACKGROUND
+			% ----------------------------------------
+			{\normalsize\bfseries\color{bristolBurgundy}
+				Academic background
+				\par
+			}
+			
+			{\color{bristolRed}
+				\rule{\linewidth}{0.6pt}\par
+			}
+			
+			\vspace{-0.08cm}
+			
+			\begin{itemize}
+				\setlength{\itemsep}{0.07cm}
+				\setlength{\topsep}{0pt}
+				\setlength{\parsep}{0pt}
+				
+				\item PhD in
+				\textbf{Data-Driven Engineering \& Sciences},
+				University of Bristol.
+				
+				\item \textbf{Three MSc degrees:}
+				Mathematical Finance, Statistics and
+				Engineering Mathematics (UK \& Spain).
+				
+				\item \textbf{BSc in Economics}
+				{\color{bristolRed}$\rightarrow$}
+				{\color{bristolMuted}
+					\textit{Still very, very interested in this!}
+				}
+				
+			\end{itemize}
+			
+			\vspace{0.12cm}
+			
+			% ----------------------------------------
+			% PROFESSIONAL EXPERIENCE
+			% ----------------------------------------
+			{\normalsize\bfseries\color{bristolBurgundy}
+				Professional experience
+				\par
+			}
+			
+			{\color{bristolRed}
+				\rule{\linewidth}{0.6pt}\par
+			}
+			
+			\vspace{-0.08cm}
+			
+			\begin{itemize}
+				\setlength{\itemsep}{0.07cm}
+				\setlength{\topsep}{0pt}
+				\setlength{\parsep}{0pt}
+				
+				\item \textbf{Quantitative Credit Risk Analyst}
+				at \textbf{Deloitte}
+				{\color{bristolMuted}(AI-based projects).}
+				
+				\item \textbf{Quantitative Researcher}
+				at \textbf{Metron Trading}
+				{\color{bristolMuted}\textit{(now defunct).}}
+				
+			\end{itemize}
+			
+			\vspace{0.12cm}
+			
+			% ----------------------------------------
+			% RESEARCH INTERESTS
+			% ----------------------------------------
+			{\normalsize\bfseries\color{bristolBurgundy}
+				Research interests
+				\par
+			}
+			
+			{\color{bristolRed}
+				\rule{\linewidth}{0.6pt}\par
+			}
+			
+			\vspace{0.08cm}
+			
+			\begin{tabular}{
+					@{}
+					p{0.46\linewidth}
+					@{\hspace{0.03\linewidth}}
+					p{0.50\linewidth}
+					@{}
+				}
+				
+				\textcolor{bristolRed}{$\blacktriangleright$}
+				Uncertainty Quantification
+				&
+				\textcolor{bristolRed}{$\blacktriangleright$}
+				Probabilistic and Robust ML
+				\\[0.15cm]
+				
+				\textcolor{bristolRed}{$\blacktriangleright$}
+				Collective Intelligence
+				&
+				\textcolor{bristolRed}{$\blacktriangleright$}
+				Decision-making under Uncertainty
+				
+			\end{tabular}
+			
+		\end{column}
+		
+	\end{columns}
+	
+\end{frame}
+	
+	% ------------------------------------------------------------
+	% A QUICK INTRO
+	% ------------------------------------------------------------
+	
+	\begin{frame}{A quick intro}
+		
+		% ============================================
+		% MAIN GOAL
+		% ============================================
+		\begin{tikzpicture}
+			\node[
+			draw=bristolRed!45,
+			line width=0.6pt,
+			fill=bristolRed,
+			fill opacity=0.07,
+			text opacity=1,
+			rounded corners=4pt,
+			inner xsep=0.25cm,
+			inner ysep=0.25cm,
+			text width=\dimexpr\textwidth-0.6cm\relax,
+			align=left
+			] {
+				\textit{The main goal of this presentation is to understand
+					\textbf{what} uncertainty quantification is,
+					\textbf{why it is key} for scientific pursuits and
+					\textbf{how} we can quantify this uncertainty
+					in machine learning, finance and economics.
+				}
+			};
+		\end{tikzpicture}
+		
+		\vspace{0.45cm}
+		
+		How? Well, we are going to...
+		
+		\begin{enumerate}
+			
+			\item[$\color{bristolRed}\blacktriangleright$]
+			...learn about the \textbf{intuition} and
+			the \textbf{ideas} of the area.
+			
+			\vspace{0.25cm}
+			
+			\item[$\color{bristolRed}\blacktriangleright$]
+			...take a look at \textbf{practical examples}
+			with mathematical and data-driven models.
+			
+			\vspace{0.25cm}
+			
+			\item[$\color{bristolRed}\blacktriangleright$]
+			...think about \textbf{limitations} and
+			\textbf{challenges} of different models
+			and techniques.
+			
+		\end{enumerate}
+		
+	\end{frame}
+	
+	
+	% ------------------------------------------------------------
+	% INITIAL TABLE OF CONTENTS
+	% ------------------------------------------------------------
+	
+	
+	\begin{frame}{Contents}
+		
+		\vfill
+		
+		\begin{center}
+			\begin{minipage}{0.88\textwidth}
+				
+				\tableofcontents[
+				sectionstyle=show/show,
+				hideallsubsections
+				]
+				
+			\end{minipage}
+		\end{center}
+		
+		\vfill
+		
+		% ============================================
+		% HANDWRITTEN ANNOTATIONS — 7 SECTIONS
+		% ============================================
+		\begin{tikzpicture}[remember picture,overlay]
+			
+			% 1. Probability and uncertainty
+			\anotacion{1}{1.95}{10.0}{11.7}{-3}
+			{foundational questions and interpretations (?)}
+			
+			% 2. Foundations of UQ
+			\anotacion{2}{3.00}{8.4}{10.3}{1}
+			{basic framework and some tools}
+			
+			% 3. Machine learning
+			\anotacion{3}{4.05}{6.75}{8.3}{-3}
+			{how is this used in ML}
+			
+			% 4. Quantitative finance
+			\anotacion{4}{5.10}{7.3}{9.0}{4}
+			{how is this used in Finance}
+			
+			% 5. Python workshop
+			\anotacion{5}{6.12}{7.4}{9.2}{-4}
+			{your turn}
+			
+			% 6. Evidence Theory
+			\anotacion{6}{7.10}{9.1}{10.1}{2}
+			{an opportunity to\\blow your mind}
+			
+			% 7. Further exploration and collaboration
+			\anotacion{7}{8.10}{9.1}{11.0}{-3}
+			{an invitation}
+			
+		\end{tikzpicture}
+		
+	\end{frame}
+	
+	
+	
+	
+	
+	% ============================================================
+	% SECTION 1 — PROBABILITY AND UNCERTAINTY
+	% ============================================================
+	
+	% ============================================================
+	% SECTION 1 — PROBABILITY AND THE NATURE OF UNCERTAINTY
+	% ============================================================
+	
+	
+	% ============================================================
+	% SECTION 1 — PROBABILITY AND THE NATURE OF UNCERTAINTY
+	% ============================================================
+	
+	\section{Probability and the Nature of Uncertainty}
+	
+	% ------------------------------------------------------------
+	% 1. OXFORD DICTIONARY DEFINITIONS
+	% ------------------------------------------------------------
+	
+	
+	% ------------------------------------------------------------
+	% 1. UNCERTAINTY VS RANDOMNESS
+	% ------------------------------------------------------------
+	\begin{frame}{What do we mean by uncertainty and randomness?}
+		
+		\vspace{0.35cm}
+		
+		% UNCERTAINTY
+		{\Large\bfseries\color{bristolRed}
+			Uncertainty (noun)
+		}
+		
+		\vspace{0.30cm}
+		
+		\noindent
+		\textbf{1.}
+		``The state of being uncertain.''
+		
+		\vspace{0.22cm}
+		
+		\noindent
+		\textbf{2.}
+		``Something that you cannot be sure about;
+		a situation that makes you not be or feel certain.''
+		
+		\vspace{0.75cm}
+		
+		% RANDOMNESS
+		{\Large\bfseries\color{bristolRed}
+			Randomness (noun)
+		}
+		
+		\vspace{0.30cm}
+		
+		\noindent
+		\textbf{1.}
+		``The fact of being done, chosen, etc.
+		without somebody deciding in advance
+		what is going to happen, or without
+		any regular pattern.''
+		
+		\vfill
+		
+		\begin{center}
+			{\large\bfseries\color{bristolBurgundy}
+				What questions do these definitions raise?
+			}
+		\end{center}
+		
+		\refline{
+			Oxford Advanced Learner's Dictionary,
+			Oxford University Press.
+		}
+		
+	\end{frame}
+	
+	
+	% ------------------------------------------------------------
+	% 2. TWO QUESTIONS ABOUT UNCERTAINTY
+	% ------------------------------------------------------------
+	\begin{frame}{What questions do these definitions raise?}
+		
+		\vfill
+		
+		% QUESTION 1
+		{\Large\bfseries\color{bristolRed}
+			1. Being uncertain vs. feeling uncertain
+		}
+		
+		\vspace{0.35cm}
+		
+		{\large
+			Is something \textit{being uncertain} the same
+			as \textit{us feeling uncertain} about it?
+		}
+		
+		\vspace{0.25cm}
+		
+		{\small\color{bristolMuted}
+			Is uncertainty a property of reality,
+			or of our knowledge of reality?
+		}
+		
+		\vspace{0.9cm}
+		
+		% QUESTION 2
+		{\Large\bfseries\color{bristolRed}
+			2. Uncertainty vs. randomness
+		}
+		
+		\vspace{0.35cm}
+		
+		{\large
+			Is uncertainty necessarily
+			a consequence of randomness?
+		}
+		
+		\vspace{0.25cm}
+		
+		{\small\color{bristolMuted}
+			Can something be uncertain
+			even when it is not random?
+		}
+		
+		\vfill
+		
+		\begin{center}
+			{\large\bfseries\color{bristolBurgundy}
+				Not all uncertainty needs to come
+				from randomness.
+			}
+		\end{center}
+		
+	\end{frame}
+	
+	% ------------------------------------------------------------
+	% 2. EVERYDAY VS MATHEMATICAL PROBABILITY
+	% ------------------------------------------------------------
+	
+	% ============================================================
+	% PROBABILITY AND THE NATURE OF UNCERTAINTY
+	% Continuation after the Oxford dictionary slides
+	% ============================================================
+	
+	
+	% ------------------------------------------------------------
+	% 3. ALEATORIC VS. EPISTEMIC UNCERTAINTY
+	% ------------------------------------------------------------
+	\begin{frame}{Aleatoric vs. epistemic uncertainty}
+		
+		\vspace{0.25cm}
+		
+		\begin{columns}[T,onlytextwidth]
+			
+			\begin{column}{0.48\textwidth}
+				
+				\begin{block}{Aleatoric uncertainty}
+					
+					\centering
+					
+					{\large\bfseries
+						What can vary?
+					}
+					
+					\vspace{0.30cm}
+					
+					{\small
+						Uncertainty arising from
+						variability in a phenomenon.
+					}
+					
+					\vspace{0.40cm}
+					
+					{\footnotesize\color{bristolMuted}
+						\textbf{Examples:}
+					}
+					
+					\vspace{0.10cm}
+					
+					{\footnotesize
+						Outcome of a future coin toss
+					}
+					
+					\vspace{0.15cm}
+					
+					{\footnotesize
+						Asset-return fluctuations
+						under a stochastic model
+					}
+					
+				\end{block}
+				
+			\end{column}
+			
+			\begin{column}{0.48\textwidth}
+				
+				\begin{block}{Epistemic uncertainty}
+					
+					\centering
+					
+					{\large\bfseries
+						What do we not know?
+					}
+					
+					\vspace{0.30cm}
+					
+					{\small
+						Uncertainty arising from
+						incomplete knowledge.
+					}
+					
+					\vspace{0.40cm}
+					
+					{\footnotesize\color{bristolMuted}
+						\textbf{Examples:}
+					}
+					
+					\vspace{0.10cm}
+					
+					{\footnotesize
+						Unknown volatility parameters
+					}
+					
+					\vspace{0.15cm}
+					
+					{\footnotesize
+						Uncertainty about
+						the correct model
+					}
+					
+				\end{block}
+				
+			\end{column}
+			
+		\end{columns}
+		
+		\vspace{0.50cm}
+		
+		\begin{center}
+			
+			{\large\bfseries\color{bristolBurgundy}
+				Can uncertainty be reduced
+				by acquiring more information?
+			}
+			
+			\vspace{0.22cm}
+			
+			{\small\color{bristolMuted}
+				The distinction depends on the model,
+				assumptions and available knowledge.
+			}
+			
+		\end{center}
+		
+		\refline{
+			Sullivan (2015), Sec. 1.1;
+			Smith (2014), Sec. 1.1.4.
+		}
+		
+	\end{frame}
+	
+	
+	% ------------------------------------------------------------
+	% 4. KOLMOGOROV'S PROBABILITY SPACE
+	% ------------------------------------------------------------
+	
+	
+	\begin{frame}{What is probability, mathematically?}
+		
+		\footnotesize
+		\setlength{\abovedisplayskip}{4pt}
+		\setlength{\belowdisplayskip}{4pt}
+		
+		% MEASURABLE SPACE
+		{\normalsize\bfseries\color{bristolRed}
+			Definition 1. Measurable space
+		}
+		
+		\vspace{0.12cm}
+		
+		Let $\Omega\neq\varnothing$ and
+		$\mathcal F\subseteq 2^\Omega$.
+		The family $\mathcal F$ is a
+		\textbf{$\sigma$-algebra} if:
+		
+		\[
+		\text{(i)}\quad \Omega\in\mathcal F,
+		\qquad
+		\text{(ii)}\quad
+		A\in\mathcal F
+		\implies A^c\in\mathcal F,\qquad
+		\text{(iii)}\quad
+		(A_n)_{n\geq1}\subseteq\mathcal F
+		\implies
+		\bigcup_{n=1}^{\infty}A_n\in\mathcal F.
+		\]
+		
+		The pair $(\Omega,\mathcal F)$ is a
+		\textbf{measurable space};
+		its measurable subsets $A\in\mathcal F$
+		are called events.
+		
+		\vspace{0.32cm}
+		
+		% PROBABILITY MEASURE
+		{\normalsize\bfseries\color{bristolRed}
+			Definition 2. Probability measure
+		}
+		
+		\vspace{0.12cm}
+		
+		Given $(\Omega,\mathcal F)$,
+		a function $P:\mathcal F\to[0,1]$
+		is a \textbf{probability measure} if:
+		
+		\[
+		\text{(i)}\quad P(\Omega)=1,
+		\qquad
+		\text{(ii)}\quad
+		P\left(\bigcup_{n=1}^{\infty}A_n\right)
+		=
+		\sum_{n=1}^{\infty}P(A_n),
+		\]
+		
+		
+		for every pairwise disjoint sequence
+		$(A_n)_{n\geq1}\subseteq\mathcal F$. The triple $(\Omega,\mathcal F,P)$
+		is a probability space.
+		
+	\end{frame}
+	
+	
+	% ------------------------------------------------------------
+	% 5. THE MATHEMATICAL APPARATUS OF PROBABILITY
+	% ------------------------------------------------------------
+	\begin{frame}{A whole mathematical theory from a set function}
+		
+		\vspace{0.15cm}
+		
+		\begin{center}
+			
+			{\large
+				From $(\Omega,\mathcal F,P)$,
+				we can develop the familiar tools
+				of probability theory.
+			}
+			
+		\end{center}
+		
+		\vspace{0.02cm}
+		
+		\begin{align*}
+			&\textbf{Random variable:}
+			&&X:\Omega\longrightarrow\mathbb R
+			\\[0.25cm]
+			&\textbf{Distribution function:}
+			&&F_X(x)=P(X\leq x)
+			\\[0.25cm]
+			&\textbf{Probability density:}
+			&&P(X\in B)=\int_B f_X(x)\,dx
+			\\[0.25cm]
+			&\textbf{Expectation:}
+			&&\mathbb E[g(X)]
+			=\int_{\Omega}g(X(\omega))\,dP(\omega)
+		\end{align*}
+		
+		\vspace{0.16cm}
+		
+		\begin{center}
+			
+			{\small\color{bristolMuted}
+				Densities exist only for suitable distributions.
+				The expectation uses the
+				\textbf{Lebesgue integral},
+				which generalises Riemann integration.
+			}
+			
+		\end{center}
+		
+		\vspace{0.40cm}
+		
+		\begin{center}
+			
+			{\large\bfseries\color{bristolBurgundy}
+				A powerful mathematical framework.
+				But what does $P(A)$ actually mean?
+			}
+			
+		\end{center}
+		
+		\refline{
+			Sullivan (2015), Secs. 2.1--2.5.
+		}
+		
+	\end{frame}
+	
+	
+	% ------------------------------------------------------------
+	% 6. INTERPRETATIONS AND CONTROVERSIES
+	% ------------------------------------------------------------
+	
+	\begin{frame}{But what does probability actually mean?}
+		
+		\vspace{0.15cm}
+		
+		\begin{center}
+			{\large
+				The mathematical axioms are precise,
+				but their \textbf{interpretation} is not unique.
+			}
+		\end{center}
+		
+		\vspace{0.10cm}
+		
+		\begin{columns}[T,onlytextwidth]
+			
+			\begin{column}{0.29\textwidth}
+				
+				\begin{block}{\centering Frequentist}
+					
+					\centering
+					\small
+					\textbf{Long-run frequency}
+					
+					\vspace{0.30cm}
+					
+					{\footnotesize\color{bristolMuted}
+						Probability reflects
+						relative frequencies
+						across repeated trials.
+					}
+					
+				\end{block}
+				
+			\end{column}
+			
+			\hfill
+			
+			\begin{column}{0.29\textwidth}
+				
+				\begin{block}{\centering Propensity}
+					
+					\centering
+					\small
+					\textbf{Physical tendency}
+					
+					\vspace{0.30cm}
+					
+					{\footnotesize\color{bristolMuted}
+						Probability expresses
+						a system's tendency
+						to produce an outcome.
+					}
+					
+				\end{block}
+				
+			\end{column}
+			
+			\hfill
+			
+			\begin{column}{0.29\textwidth}
+				
+				\begin{block}{\centering Subjective}
+					
+					\centering
+					\small
+					\textbf{Degree of belief}
+					
+					\vspace{0.30cm}
+					
+					{\footnotesize\color{bristolMuted}
+						Probability quantifies
+						belief given
+						available information.
+					}
+					
+				\end{block}
+				
+			\end{column}
+			
+		\end{columns}
+		
+		\vspace{0.40cm}
+		
+		\begin{center}
+			
+			{\small\color{bristolMuted}
+				Objective chance or subjective belief?
+				Repeated experiments or single events?
+			}
+			
+			\vspace{0.36cm}
+			
+			{\large\bfseries\color{bristolBurgundy}
+				Same axioms but different philosophical meanings.
+			}
+			
+		\end{center}
+		
+		\refline{
+			Cuzzolin (2021), Sec. 1.2;
+			Sullivan (2015), Sec. 2.8.
+		}
+		
+	\end{frame}
+	
+	
+	
+	\begin{frame}{But what does probability actually mean?}
+		
+		\vspace{0.10cm}
+		
+		\begin{center}
+			{\normalsize
+				Consider the event $H$:
+				\textbf{heads on the next coin toss}.
+			}
+		\end{center}
+		
+		\vspace{0.18cm}
+		
+		% FREQUENTIST
+		\begin{block}{Frequentist interpretation}
+			\footnotesize
+			
+			In repeated tosses under comparable conditions,
+			the relative frequency of heads approaches $0.5$.
+			
+			\vspace{0.06cm}
+			
+			\textbf{Interpretation:}
+			Long-run relative frequency.
+		\end{block}
+		
+		\vspace{0.10cm}
+		
+		% PROPENSITY
+		\begin{block}{Propensity interpretation}
+			\footnotesize
+			
+			A fair coin and tossing mechanism have a physical
+			tendency to produce heads with probability $0.5$.
+			
+			\vspace{0.06cm}
+			
+			\textbf{Interpretation:}
+			Physical tendency of the system.
+		\end{block}
+		
+		\vspace{0.10cm}
+		
+		% SUBJECTIVE
+		\begin{block}{Subjective interpretation}
+			\footnotesize
+			
+			Given my available information,
+			I assign a degree of belief $P(H)=0.5$
+			to heads occurring.
+			
+			\vspace{0.06cm}
+			
+			\textbf{Interpretation:}
+			Degree of belief given information.
+		\end{block}
+		
+		\refline{
+			Cuzzolin (2021), Sec. 1.2;
+			Sullivan (2015), Sec. 2.8.
+		}
+		
+	\end{frame}
+	
+	
+	% ------------------------------------------------------------
+	% 7. LIMITATIONS OF PRECISE PROBABILITY
+	% ------------------------------------------------------------
+	\begin{frame}{Is precise probability always enough?}
+		
+		\begin{center}
+			
+			{\large
+				A precise probability measure assigns
+				one number to every measurable event:
+			}
+			
+			\[
+			\boxed{P(A)=p,\qquad p\in[0,1]}
+			\]
+			
+		\end{center}
+		
+		\vspace{0.15cm}
+		
+		{\large\bfseries\color{bristolRed}
+			But what if our information is incomplete?
+		}
+		
+		\vspace{0.25cm}
+		
+		\begin{itemize}
+			
+			\setlength{\itemsep}{0.22cm}
+			
+			\item We have \textbf{little or no data}.
+			
+			\item Observations are \textbf{imprecise or set-valued}.
+			
+			\item We are uncertain about
+			\textbf{model assumptions or prior beliefs}.
+			
+			\item Several probability distributions
+			are \textbf{compatible with the evidence}.
+			
+		\end{itemize}
+		
+		\vspace{0.25cm}
+		
+		\begin{center}
+			
+			{\bfseries\color{bristolBurgundy}
+				Does mathematical precision
+				always imply justified precision? Do we have alternatives?
+			}
+			
+		\end{center}
+		
+	\end{frame}
+	
+	
+	% ============================================================
+	% SECTION 3 — UQ FOUNDATIONS AND METHODS
+	% ============================================================
+	
+	\section{Foundations of UQ and Methods}
+	
+	% ============================================================
+	% 1. WHAT IS UNCERTAINTY QUANTIFICATION?
+	% ============================================================
+	\begin{frame}{What is Uncertainty Quantification?}
+		
+		\vspace{0.1cm}
+		
+		\begin{center}
+			{\large
+				Uncertainty Quantification (UQ) studies
+				how uncertainty affects scientific models,
+				simulations and predictions.
+			}
+		\end{center}
+		
+		\vspace{0.25cm}
+		
+		\begin{center}
+			
+			\begin{tikzpicture}[
+				>=stealth,
+				font=\footnotesize,
+				ph/.style={
+					draw=bristolRed,
+					fill=bristolPale,
+					rounded corners=4pt,
+					minimum height=1.05cm,
+					minimum width=2.35cm,
+					align=center
+				}
+				]
+				
+				\node[ph] (a) at (-4.2,0)
+				{Identify\\sources};
+				
+				\node[ph] (b) at (-1.4,0)
+				{Represent and\\quantify};
+				
+				\node[ph] (c) at (1.4,0)
+				{Propagate\\uncertainty};
+				
+				\node[ph] (d) at (4.2,0)
+				{Assess predictions\\and decisions};
+				
+				\draw[->,thick,bristolRed]
+				(a.east)--(b.west);
+				
+				\draw[->,thick,bristolRed]
+				(b.east)--(c.west);
+				
+				\draw[->,thick,bristolRed]
+				(c.east)--(d.west);
+				
+			\end{tikzpicture}
+			
+		\end{center}
+		
+		\vspace{0.15cm}
+		
+		\begin{itemize}
+			\setlength{\itemsep}{0.22cm}
+			
+			\item Identify uncertainty in
+			\textbf{observations, inputs, parameters,
+				models and computations}.
+			
+			\item Quantify its impact on a
+			\textbf{quantity of interest (QoI)}.
+			
+			\item Assess how reliable our predictions
+			and decisions really are.
+			
+		\end{itemize}
+		
+		\vspace{0.20cm}
+		
+		\begin{center}
+			{\large\bfseries\color{bristolBurgundy}
+				How confident can we be in
+				model outcomes and analyses?
+			}
+		\end{center}
+		
+		\refline{
+			Smith (2014), Ch. 1;
+			Sullivan (2015), Sec. 1.1.
+		}
+		
+	\end{frame}
+	
+	
+	% ============================================================
+	% 2. SMITH'S SCIENTIFIC MODELLING FRAMEWORK
+	% ============================================================
+	
+	\begin{frame}{Scientific modelling: experiments, models and simulations}
+		
+		\vspace{0.10cm}
+		
+		\begin{center}
+			{\large
+				Scientific modelling combines theory,
+				observations and computation.
+			}
+		\end{center}
+		
+		\vspace{0.15cm}
+		
+		\begin{center}
+			
+			\begin{tikzpicture}[
+				scale=0.75,
+				transform shape,
+				>=stealth,
+				font=\footnotesize,
+				comp/.style={
+					draw=bristolRed,
+					fill=bristolPale,
+					rounded corners=5pt,
+					minimum width=2.8cm,
+					minimum height=0.95cm,
+					align=center
+				}
+				]
+				
+				% EXPERIMENTS: CENTERED AND RAISED
+				\node[
+				comp,
+				minimum width=3.5cm,
+				minimum height=1.10cm
+				]
+				(exp) at (-1.875,2.00)
+				{Experiments and\\observations};
+				
+				% MODELS
+				\node[comp]
+				(model) at (-4.10,-0.30)
+				{Mathematical\\models};
+				
+				% SIMULATIONS
+				\node[comp]
+				(sim) at (0.35,-0.30)
+				{Numerical\\simulations};
+				
+				% QUANTITY OF INTEREST
+				\node[
+				comp,
+				fill=bristolBurgundy,
+				draw=bristolBurgundy,
+				text=white,
+				minimum width=2.55cm
+				]
+				(qoi) at (4.15,-0.30)
+				{Quantity of\\Interest (QoI)};
+				
+				% CALIBRATION
+				\draw[->,thick,bristolRed]
+				(exp.south west)
+				to[bend right=12]
+				node[
+				above,
+				sloped,
+				font=\scriptsize
+				]{Calibration}
+				(model.north);
+				
+				% VALIDATION
+				\draw[<->,thick,bristolAccent]
+				(exp.south east)
+				to[bend left=12]
+				node[
+				above,
+				sloped,
+				font=\scriptsize
+				]{Validation}
+				(sim.north);
+				
+				% VERIFICATION
+				\draw[->,thick,bristolRed]
+				(model.east)
+				--
+				node[
+				above,
+				font=\scriptsize
+				]{Verification}
+				(sim.west);
+				
+				% OUTPUT
+				\draw[->,thick,bristolRed]
+				(sim.east)--(qoi.west);
+				
+			\end{tikzpicture}
+			
+		\end{center}
+		
+		\vspace{0.20cm}
+		
+		{\small
+			\begin{itemize}
+				\setlength{\itemsep}{0.10cm}
+				
+				\item \textbf{Calibration:}
+				estimate model parameters using observations.
+				
+				\item \textbf{Verification:}
+				check that numerical computations implement
+				the mathematical model correctly.
+				
+				\item \textbf{Validation:}
+				assess how well predictions represent reality.
+				
+			\end{itemize}
+		}
+		
+		\refline{
+			Adapted from Smith (2014), Fig. 1.1 and Sec. 1.1.
+		}
+		
+	\end{frame}
+	
+	
+	
+	% ============================================================
+	% 3. SOURCES OF UNCERTAINTY
+	% ============================================================
+	\begin{frame}{Where does uncertainty come from?}
+		
+		\vspace{0.20cm}
+		
+		\begin{center}
+			{\large
+				Different stages of scientific modelling
+				introduce different sources of uncertainty.
+			}
+		\end{center}
+		
+		\vspace{0.20cm}
+		
+		% TOP ROW
+		\begin{columns}[T,onlytextwidth]
+			
+			\begin{column}{0.31\textwidth}
+				
+				\begin{block}{Measurement and data}
+					
+					\footnotesize
+					
+					Sensor noise, limited precision,
+					missing observations and
+					sampling limitations.
+					
+				\end{block}
+				
+			\end{column}
+			
+			\hfill
+			
+			\begin{column}{0.31\textwidth}
+				
+				\begin{block}{Inputs and parameters}
+					
+					\footnotesize
+					
+					Unknown coefficients,
+					uncertain initial conditions
+					and external inputs.
+					
+				\end{block}
+				
+			\end{column}
+			
+			\hfill
+			
+			\begin{column}{0.31\textwidth}
+				
+				\begin{block}{Natural variability}
+					
+					\footnotesize
+					
+					Stochastic fluctuations
+					and variability inherent
+					to the process being studied.
+					
+				\end{block}
+				
+			\end{column}
+			
+		\end{columns}
+		
+		\vspace{0.28cm}
+		
+		% BOTTOM ROW
+		\begin{columns}[T,onlytextwidth]
+			
+			\begin{column}{0.47\textwidth}
+				
+				\begin{block}{Model uncertainty}
+					
+					\footnotesize
+					
+					Simplifying assumptions,
+					missing mechanisms,
+					structural inadequacy and
+					model discrepancy.
+					
+				\end{block}
+				
+			\end{column}
+			
+			\hfill
+			
+			\begin{column}{0.47\textwidth}
+				
+				\begin{block}{Numerical uncertainty}
+					
+					\footnotesize
+					
+					Discretisation, truncation,
+					solver tolerances and
+					approximation errors.
+					
+				\end{block}
+				
+			\end{column}
+			
+		\end{columns}
+		
+		\vspace{0.42cm}
+		
+		\begin{center}
+			{\large\bfseries\color{bristolBurgundy}
+				A single prediction may combine
+				several sources of uncertainty.
+			}
+		\end{center}
+		
+		\refline{
+			Smith (2014), Sec. 1.1;
+			Sullivan (2015), Sec. 1.1.
+		}
+		
+	\end{frame}
+	
+	
+	% ============================================================
+	% 4. FUNDAMENTAL UQ PROBLEMS
+	% ============================================================
+	
+	\begin{frame}{What problems does UQ address?}
+		
+		\footnotesize
+		\setlength{\abovedisplayskip}{4pt}
+		\setlength{\belowdisplayskip}{4pt}
+		
+		Consider a measurable model
+		$\mathcal M:\mathcal X\to\mathcal Y$,
+		with uncertain input $X\sim P_X$
+		and quantity of interest $Y=\mathcal M(X)$.
+		
+		\vspace{0.22cm}
+		
+		\begin{columns}[T,onlytextwidth]
+			
+			% LEFT COLUMN
+			\begin{column}{0.48\textwidth}
+				
+				\begin{block}{Forward / propagation}
+					\scriptsize
+					Given the input law $P_X$,
+					determine the induced output law:
+					\[
+					P_Y=P_X\circ\mathcal M^{-1}
+					\]
+					Equivalently,
+					$P_Y(A)=P_X(\mathcal M^{-1}(A))$
+					for measurable $A\subseteq\mathcal Y$.
+				\end{block}
+				
+				\vspace{0.12cm}
+				
+				\begin{block}{Reliability / risk}
+					\scriptsize
+					For a failure region
+					$\mathcal Y_{\mathrm{fail}}
+					\subseteq\mathcal Y$,
+					estimate:
+					\[
+					P_Y(\mathcal Y_{\mathrm{fail}})
+					=
+					P(X\in\mathcal M^{-1}
+					(\mathcal Y_{\mathrm{fail}}))
+					\]
+				\end{block}
+				
+			\end{column}
+			
+			\hfill
+			
+			% RIGHT COLUMN
+			\begin{column}{0.48\textwidth}
+				
+				\begin{block}{Inverse / calibration}
+					
+					\scriptsize
+					
+					Given observations
+					$\mathcal D=\{(x_i,y_i)\}_{i=1}^n$,
+					infer $\theta$:
+					\[
+					y_i=\mathcal M(x_i;\theta)
+					+\delta_i+\varepsilon_i
+					\]
+					Estimate $\theta$ or quantify
+					its uncertainty, e.g. through
+					$P_{\theta\mid\mathcal D}$.
+				\end{block}
+				
+				\vspace{0.12cm}
+				
+				\begin{block}{Sensitivity analysis}
+					
+					\scriptsize
+					
+					Determine the influence of
+					individual inputs $X_j$.
+					
+				\end{block}
+				
+			\end{column}
+			
+		\end{columns}
+		
+		\refline{
+			Sullivan (2015), Sec. 1.1 and Ch. 10;
+			Smith (2014), Ch. 1.
+		}
+		
+	\end{frame}
+	
+	
+	% ============================================================
+	% 5. MEASURES OF UNCERTAINTY
+	% ============================================================
+	
+	% ============================================================
+	% 5A. MEASURES: INTERVALS AND DISPERSION
+	% ============================================================
+	\begin{frame}{Measures of uncertainty I: bounds and dispersion}
+		
+		\footnotesize
+		\setlength{\abovedisplayskip}{4pt}
+		\setlength{\belowdisplayskip}{4pt}
+		
+		\begin{block}{Interval uncertainty: no probabilities required}
+			
+			Suppose that $Q\in I=[a,b]$ and
+			$Y=\mathcal G(Q)$, with $\mathcal G$ continuous.
+			\[
+			Y\in
+			\left[
+			\min_{q\in I}\mathcal G(q),
+			\max_{q\in I}\mathcal G(q)
+			\right].
+			\]
+			\textbf{Interpretation:}
+			Bounds describe admissible outcomes,
+			including worst-case scenarios.
+			
+		\end{block}
+		
+		\vspace{0.20cm}
+		
+		\begin{block}{Probabilistic uncertainty: moments and quantiles}
+			
+			If $Y\sim\mu_Y$ has finite second moment:
+			\[
+			m_Y=\int_{\mathbb R} y\,\mu_Y(dy),
+			\qquad
+			\operatorname{Var}(Y)
+			=\int_{\mathbb R}(y-m_Y)^2\,\mu_Y(dy).
+			\]
+			A quantile of level $\alpha\in(0,1)$ is
+			\[
+			q_\alpha(Y)
+			=
+			\inf\{y:F_Y(y)\geq\alpha\}.
+			\]
+			\textbf{Interpretation:}
+			Moments describe dispersion;
+			quantiles describe distributional tails.
+			
+		\end{block}
+		
+		\refline{
+			Sullivan (2015), Ch. 5.
+		}
+		
+	\end{frame}
+	
+	
+	% ============================================================
+	% 5B. MEASURES: INFORMATION AND DISTANCES
+	% ============================================================
+	\begin{frame}{Measures of uncertainty II: information and distances}
+		
+		\footnotesize
+		\setlength{\abovedisplayskip}{4pt}
+		\setlength{\belowdisplayskip}{4pt}
+		
+		\begin{block}{Information and Shannon entropy}
+			
+			For a discrete variable $X$ with mass function $p_X$,
+			the information associated with observing $x$ is
+			\[
+			\ell(x)=-\log p_X(x).
+			\]
+			Its expected information, or \textbf{entropy}, is
+			\[
+			H(X)
+			=-\sum_x p_X(x)\log p_X(x).
+			\]
+			Rare outcomes carry more information;
+			entropy measures average surprise.
+			
+		\end{block}
+		
+		\vspace{0.18cm}
+		
+		
+		\begin{block}{Comparing probability measures}
+			
+			Let $\mu,\nu\in\mathcal M_1(\mathcal X)$.
+			Probability measures can be compared using
+			\textbf{$f$-divergences} (including KL, total variation
+			and Hellinger), \textbf{Wasserstein distances}
+			(optimal transport), and \textbf{Lévy--Prokhorov distances}
+			(weak convergence).
+			
+		\end{block}
+		
+		\refline{
+			Sullivan (2015), Secs. 5.3--5.4.
+		}
+		
+	\end{frame}
+	
+	\begin{frame}{Example: information in a cooling experiment}
+		
+		\footnotesize
+		\setlength{\abovedisplayskip}{3pt}
+		\setlength{\belowdisplayskip}{3pt}
+		
+		\textbf{\color{bristolRed}Physical model}
+		
+		Consider Newton's cooling law with
+		$Q\sim\mathrm{Unif}(0.05,0.10)$:
+		
+		\[
+		T'(t)=-Q(T-20),\quad T(0)=80,
+		\qquad T(t;Q)=20+60e^{-Qt}.
+		\]
+		
+		\vspace{0.22cm}
+		
+		\textbf{\color{bristolRed}Information and entropy}
+		
+		Let $Z=\mathbf{1}_{\{T(10;Q)>50\}}$.
+		Then $Z\sim\mathrm{Bernoulli}(p)$, with
+		$p\approx0.386$.
+		
+		\[
+		H(Z)=-p\log_2p-(1-p)\log_2(1-p)
+		\approx0.962\ \text{bits}.
+		\]
+		
+		\vspace{0.22cm}
+		
+		\textbf{\color{bristolRed}Comparing distributions}
+		
+		Compared with a fair Bernoulli distribution:
+		
+		\[
+		D_{\mathrm{KL}}(\mathrm{Ber}(p)\|
+		\mathrm{Ber}(1/2))\approx0.026,
+		\qquad
+		W_1\approx0.114.
+		\]
+		
+		\refline{Sullivan (2015), Ch. 5.}
+		
+	\end{frame}
+	
+	% ============================================================
+	% 6A. INVERSE UQ AND CALIBRATION
+	% ============================================================
+	\begin{frame}{Inverse UQ: learning from observations}
+		
+		\footnotesize
+		\setlength{\abovedisplayskip}{4pt}
+		\setlength{\belowdisplayskip}{4pt}
+		
+		Consider observations
+		$\mathcal D=\{(x_i,y_i^{\mathrm{obs}})\}_{i=1}^n$
+		generated by
+		
+		\[
+		y_i^{\mathrm{obs}}
+		=
+		\mathcal G(x_i;\theta)
+		+\delta(x_i)+\varepsilon_i,
+		\]
+		
+		where $\theta$ is unknown,
+		$\delta$ is model discrepancy and
+		$\varepsilon_i$ is observation noise.
+		
+		\vspace{0.28cm}
+		
+		\begin{columns}[T,onlytextwidth]
+			
+			\begin{column}{0.48\textwidth}
+				
+				\begin{block}{Frequentist inference}
+					
+					\scriptsize
+					
+					Given a statistical model,
+					estimate parameters, e.g. by MLE:
+					
+					\[
+					\widehat\theta_{\mathrm{MLE}}
+					\in
+					\arg\max_{\theta\in\Theta}
+					L(\theta;\mathcal D).
+					\]
+					
+					Quantify estimation uncertainty
+					using standard errors,
+					confidence intervals
+					or bootstrap methods.
+					
+				\end{block}
+				
+			\end{column}
+			
+			\hfill
+			
+			\begin{column}{0.48\textwidth}
+				
+				\begin{block}{Bayesian inference}
+					
+					\scriptsize
+					
+					Combine a prior with the likelihood
+					to obtain a posterior density:
+					
+					\[
+					\pi(\theta\mid\mathcal D)
+					\propto
+					L(\theta;\mathcal D)\pi_0(\theta).
+					\]
+					
+					Use the posterior to quantify
+					parameter uncertainty
+					and construct credible intervals
+					or predictive distributions.
+					
+				\end{block}
+				
+			\end{column}
+			
+		\end{columns}
+		
+		\vspace{0.35cm}
+		
+		\begin{center}
+			{\color{bristolBurgundy}\bfseries
+				Observations $\longrightarrow$
+				information about unknown parameters.
+			}
+		\end{center}
+		
+		\refline{
+			Sullivan (2015), Chs. 6--7;
+			Smith (2014), Chs. 7--8.
+		}
+		
+	\end{frame}
+	
+	\begin{frame}{Example: parameter uncertainty in regression}
+		
+		\footnotesize
+		\setlength{\abovedisplayskip}{3pt}
+		\setlength{\belowdisplayskip}{3pt}
+		
+		\textbf{\color{bristolRed}Statistical model}
+		
+		Consider Gaussian linear regression:
+		\[
+		y_i^{\mathrm{obs}}=x_i^\top\beta+\varepsilon_i,
+		\qquad
+		\varepsilon_i\overset{\mathrm{iid}}{\sim}
+		\mathcal N(0,\sigma^2).
+		\]
+		We want to infer $\beta$ from the observations.
+		
+		\vspace{0.25cm}
+		
+		\textbf{\color{bristolRed}Frequentist inference}
+		
+		For a full-rank design matrix $A$:
+		\[
+		\widehat\beta=(A^\top A)^{-1}A^\top y,
+		\qquad
+		\operatorname{Cov}(\widehat\beta)
+		=\sigma^2(A^\top A)^{-1}.
+		\]
+		Sampling distributions quantify estimator uncertainty.
+		
+		\vspace{0.25cm}
+		
+		\textbf{\color{bristolRed}Bayesian inference}
+		
+		Given a prior $\pi_0(\beta)$:
+		\[
+		\pi(\beta\mid\mathcal D)
+		\propto
+		\exp\left(-\frac{\|y-A\beta\|^2}{2\sigma^2}\right)
+		\pi_0(\beta).
+		\]
+		The posterior quantifies parameter uncertainty
+		conditional on the observations and assumptions.
+		
+		\refline{
+			Sullivan (2015), Ch. 6;
+			Smith (2014), Chs. 7--8.
+		}
+		
+	\end{frame}
+	
+	% ============================================================
+	% 6B. FORWARD PROPAGATION AND APPROXIMATION
+	% ============================================================
+	\begin{frame}{Forward UQ: propagating uncertain inputs}
+		
+		\footnotesize
+		\setlength{\abovedisplayskip}{4pt}
+		\setlength{\belowdisplayskip}{4pt}
+		
+		Given a parameter $Q\sim\mu_Q$ and $Y=\mathcal G(Q)$,
+		the output law is the push-forward measure $\mu_Y(A)=\mu_Q(\mathcal G^{-1}(A))$.
+		
+		\vspace{0.18cm}
+		
+		\begin{columns}[T,onlytextwidth]
+			
+			\begin{column}{0.48\textwidth}
+				
+				\begin{block}{Sampling methods}
+					
+					\scriptsize
+					
+					Draw independent inputs
+					$Q^{(m)}\sim\mu_Q$.
+					
+					Evaluate the model and estimate:
+					
+					\[
+					\widehat m_Y
+					=
+					\frac{1}{M}
+					\sum_{m=1}^{M}
+					\mathcal G(Q^{(m)}).
+					\]
+					
+					\textbf{Examples:}
+					Monte Carlo and
+					related sampling methods.
+					
+				\end{block}
+				
+			\end{column}
+			
+			\hfill
+			
+			\begin{column}{0.48\textwidth}
+				
+				\begin{block}{Perturbative methods}
+					
+					\scriptsize
+					
+					Linearise $\mathcal G$ around
+					$\bar q=\mathbb E[Q]$.
+					
+					For differentiable $\mathcal G$:
+					
+					\[
+					\Gamma_Y
+					\approx
+					J(\bar q)\Gamma_Q
+					J(\bar q)^\top.
+					\]
+					
+					Here $J=D\mathcal G$.
+					
+					\textbf{Idea:}
+					Propagate moments using
+					local sensitivities.
+					
+				\end{block}
+				
+			\end{column}
+			
+		\end{columns}
+		
+		\vspace{0.18cm}
+		
+		\begin{block}{When simulations are expensive}
+			
+			\scriptsize
+			
+			Use numerical quadrature,
+			stochastic collocation,
+			polynomial chaos expansions
+			or a cheaper surrogate:
+			
+			\[
+			\widetilde{\mathcal G}(q)
+			\approx\mathcal G(q).
+			\]
+			
+		\end{block}
+		
+		\refline{
+			Sullivan (2015), Chs. 9 and 11--13;
+			Smith (2014), Ch. 9.
+		}
+		
+	\end{frame}
+	
+	\begin{frame}{Example: uncertainty propagation through a PDE}
+		
+		\footnotesize
+		\setlength{\abovedisplayskip}{3pt}
+		\setlength{\belowdisplayskip}{3pt}
+		
+		\textbf{\color{bristolRed}Physical model}
+		
+		Consider a steady-state heat equation
+		with uncertain conductivity
+		$K\sim\mathrm{Unif}(1,2)$:
+		\[
+		-Ku''(x)=1,\quad u(0)=u(1)=0,
+		\qquad
+		u(x;K)=\frac{x(1-x)}{2K}.
+		\]
+		
+		\vspace{0.1cm}
+		
+		\textbf{\color{bristolRed}Uncertainty propagation}
+		
+		The midpoint temperature is
+		\[
+		Y=\mathcal G(K)=u(1/2;K)=\frac{1}{8K},
+		\qquad
+		\mu_Y=\mathcal G_\#\mu_K.
+		\]
+		Its expected value is
+		\[
+		\mathbb E[Y]
+		=\int_1^2\frac{1}{8k}\,dk
+		=\frac{\log2}{8}.
+		\]
+		
+		\vspace{0.1cm}
+		
+		\textbf{\color{bristolRed}Monte Carlo approximation}
+		
+		Draw $K^{(m)}\sim\mu_K$ independently:
+		\[
+		\widehat m_Y
+		=\frac{1}{M}\sum_{m=1}^M
+		\frac{1}{8K^{(m)}}.
+		\]
+		
+		\refline{Sullivan (2015), Chs. 9 and 12.}
+		
+	\end{frame}
+	
+	% ============================================================
+	% 7A. SENSITIVITY ANALYSIS
+	% ============================================================
+	\begin{frame}{Sensitivity analysis: what drives the output?}
+		
+		\footnotesize
+		\setlength{\abovedisplayskip}{4pt}
+		\setlength{\belowdisplayskip}{4pt}
+		
+		\begin{block}{Local sensitivity}
+			How does the response change near
+			a nominal input $q^\star$?
+			\[
+			S_i^{\mathrm{loc}}(q^\star)
+			=
+			\frac{\partial\mathcal G}
+			{\partial q_i}(q^\star).
+			\]
+			\textbf{Example:}
+			The Black--Scholes Vega
+			$\partial C/\partial\sigma$.
+			
+		\end{block}
+		
+		\vspace{0.1cm}
+		
+		\begin{block}{Global sensitivity: ANOVA and Sobol}
+			
+			For independent inputs,
+			a functional ANOVA decomposition is
+			\[
+			\mathcal G(q)
+			=
+			g_0+\sum_i g_i(q_i)
+			+\sum_{i<j}g_{ij}(q_i,q_j)+\cdots.
+			\]
+			The first-order Sobol index is
+			\[
+			S_i=
+			\operatorname{Var}
+			(\mathbb E[Y\mid Q_i])/
+			\operatorname{Var}(Y).
+			\]
+			It measures the proportion of output variance
+			explained by input $Q_i$ alone.
+		\end{block}
+		
+		\refline{
+			Sullivan (2015), Ch. 10.
+		}
+		
+	\end{frame}
+	
+	\begin{frame}{Example: sensitivity of a thermal model}
+		
+		\footnotesize
+		\setlength{\abovedisplayskip}{3pt}
+		\setlength{\belowdisplayskip}{3pt}
+		
+		\textbf{\color{bristolRed}Physical model}
+		
+		Consider the heat equation with conductivity
+		$K>0$ and source intensity $S$:
+		\[
+		-Ku''(x)=S,\quad u(0)=u(1)=0,
+		\qquad
+		Y=\mathcal G(K,S)=\frac{S}{8K}.
+		\]
+		
+		\vspace{0.25cm}
+		
+		\textbf{\color{bristolRed}Local sensitivity}
+		
+		The response derivatives are
+		\[
+		\frac{\partial Y}{\partial K}
+		=-\frac{S}{8K^2},
+		\qquad
+		\frac{\partial Y}{\partial S}
+		=\frac{1}{8K}.
+		\]
+		Increasing conductivity decreases temperature;
+		increasing the source raises it.
+		
+		\vspace{0.25cm}
+		
+		\textbf{\color{bristolRed}Global sensitivity}
+		
+		If $K$ and $S$ are independent uncertain inputs:
+		\[
+		S_K=
+		\frac{\operatorname{Var}(\mathbb E[Y\mid K])}
+		{\operatorname{Var}(Y)}.
+		\]
+		This Sobol index quantifies the fraction
+		of output variance explained by $K$ alone.
+		
+		
+		\refline{Sullivan (2015), Ch. 10.}
+		
+	\end{frame}
+	
+	
+	\begin{frame}{Model assessment: can we trust our predictions?}
+		
+		\footnotesize
+		\setlength{\abovedisplayskip}{4pt}
+		\setlength{\belowdisplayskip}{4pt}
+		
+		\begin{block}{Model discrepancy}
+			
+			A statistical observation model is
+			\[
+			Y_i^{\mathrm{obs}}
+			=
+			\mathcal G_i(q)
+			+\delta(x_i)+\varepsilon_i.
+			\]
+			Here $q$ denotes unknown parameters,
+			$\delta$ structural model discrepancy,
+			and $\varepsilon_i$ measurement noise. Ignoring $\delta$ may bias calibration
+			and produce overconfident predictions.
+			
+		\end{block}
+		
+		\vspace{0.12cm}
+		
+		\begin{block}{Verification vs. validation}
+			
+			\textbf{Verification:}
+			Does the numerical code correctly
+			approximate the mathematical model?
+			
+			\vspace{0.08cm}
+			
+			\textbf{Validation:}
+			Does the model adequately represent
+			the real system?
+			
+		\end{block}
+		
+		\vspace{0.12cm}
+		
+		\begin{block}{Predictive assessment}
+			
+			Evaluate \textbf{out-of-sample predictions},
+			residual patterns and predictive coverage.
+			
+			Distinguish uncertainty in the
+			\textbf{latent response} from additional
+			noise in future observations.
+			
+			A good fit does not guarantee
+			reliable \textbf{extrapolation}.
+			
+		\end{block}
+		
+		\refline{
+			Smith (2014), Ch. 1;
+			Model discrepancy and predictive validation.
+		}
+		
+	\end{frame}
+	
+	\begin{frame}{Example: when a fitted model is wrong}
+		
+		\footnotesize
+		\setlength{\abovedisplayskip}{3pt}
+		\setlength{\belowdisplayskip}{3pt}
+		
+		\textbf{\color{bristolRed}Model discrepancy}
+		
+		Suppose the true relationship is nonlinear:
+		\[
+		Y_i^{\mathrm{obs}}
+		=
+		\underbrace{\beta_0+\beta_1x_i}
+		_{\mathcal G(x_i;\beta)}
+		+\underbrace{\alpha x_i^2}_{\delta(x_i)}
+		+\varepsilon_i.
+		\]
+		However, we fit only the linear component
+		$\mathcal G(x;\beta)$.
+		
+		\vspace{0.12cm}
+		
+		\textbf{\color{bristolRed}Residual diagnostics}
+		
+		Examine
+		\[
+		r_i=y_i^{\mathrm{obs}}
+		-\mathcal G(x_i;\widehat\beta).
+		\]
+		A systematic curved residual pattern may reveal
+		the omitted quadratic relationship.
+		
+		\vspace{0.12cm}
+		
+		\textbf{\color{bristolRed}Predictive validation}
+		
+		For nominal 95\% prediction intervals
+		$I_{0.95}(x_i)$, estimate test-set coverage:
+		\[
+		\widehat{\mathrm{Cov}}_{0.95}
+		=\frac{1}{n_{\mathrm{test}}}
+		\sum_{i\in\mathcal I_{\mathrm{test}}}
+		\mathbf 1
+		\{y_i^{\mathrm{obs}}\in I_{0.95}(x_i)\}.
+		\]
+		Coverage below 95\% may indicate
+		underestimated predictive uncertainty.
+		
+		\refline{
+			Smith (2014), Ch. 12;
+			model discrepancy and validation.
+		}
+		
+	\end{frame}
+	
+	
+	% ============================================================
+	% SECTION 4 — MACHINE LEARNING
+	% ============================================================
+	
+	\section{UQ in Machine Learning}
+	
+	% ============================================================
+	% 1. BEYOND POINT PREDICTIONS
+	% ============================================================
+	\begin{frame}{Machine learning: beyond point predictions}
+		
+		\footnotesize
+		
+		Consider supervised data
+		$\mathcal D=\{(x_i,y_i)\}_{i=1}^{n}$,
+		with $X\in\mathcal X$ and $Y\in\mathbb R$.
+		
+		\vspace{0.28cm}
+		
+		\begin{columns}[T,onlytextwidth]
+			
+			\begin{column}{0.46\textwidth}
+				
+				\begin{block}{Point prediction}
+					Estimate the conditional mean:
+					\[
+					\widehat r(x)
+					\approx
+					\mathbb E[Y\mid X=x].
+					\]
+					Produces a single predicted value.
+				\end{block}
+				
+			\end{column}
+			
+			\hfill
+			
+			\begin{column}{0.50\textwidth}
+				
+				\begin{block}{Distributional prediction}
+					
+					Estimate the conditional law:
+					\[
+					\widehat f(y\mid x),
+					\qquad
+					\widehat F(y\mid x).
+					\]
+					Describes possible outcomes
+					and their uncertainty.
+					
+				\end{block}
+				
+			\end{column}
+			
+		\end{columns}
+		
+		\vspace{0.35cm}
+		
+		{\bfseries\color{bristolRed}
+			Example: next-day financial returns
+		}
+		\[
+		Y\mid X=x\sim\mathcal N(0,0.01^2)
+		\quad\text{or}\quad
+		Y\mid X=x\sim\mathcal N(0,0.05^2).
+		\]
+		Both predict zero expected return,
+		but imply very different risk.
+		
+		\vspace{0.30cm}
+		
+		\begin{center}
+			{\color{bristolBurgundy}\bfseries
+				Predicting accurately is not the same
+				as quantifying uncertainty.
+			}
+		\end{center}
+		
+		\refline{
+			Izbicki (2025), Chs. 1 and 3.
+		}
+		
+	\end{frame}
+	
+	
+	% ============================================================
+	% 2. CONDITIONAL DENSITIES AND LOSS FUNCTIONS
+	% ============================================================
+	\begin{frame}{Conditional densities: how do we learn them?}
+		
+		\footnotesize
+		
+		The objective is to estimate
+		$f(y\mid x)$ from observations.
+		\[
+		\widehat f
+		\in
+		\arg\min_{g\in\mathcal H}
+		\frac1n\sum_{i=1}^{n}
+		\ell(g;x_i,y_i).
+		\]
+		
+		\vspace{0.15cm}
+		
+		\begin{columns}[T,onlytextwidth]
+			
+			\begin{column}{0.48\textwidth}
+				
+				{\bfseries\color{bristolRed}
+					Log-loss / negative log-likelihood
+				}
+				\[
+				\ell_{\log}
+				(\widehat f;x,y)
+				=
+				-\log\widehat f(y\mid x).
+				\]
+				Penalises assigning very low
+				density to observed outcomes.
+				
+			\end{column}
+			
+			\hfill
+			
+			\begin{column}{0.48\textwidth}
+				
+				{\bfseries\color{bristolRed}
+					Continuous Ranked Probability Score
+				}
+				\[
+				\operatorname{CRPS}
+				(\widehat F;y,x)
+				=
+				\int_{\mathbb R}
+				\left[
+				\widehat F(t\mid x)
+				-\mathbf 1_{\{y\leq t\}}
+				\right]^2dt.
+				\]
+				Evaluates the predictive CDF.
+				
+			\end{column}
+			
+		\end{columns}
+		
+		\vspace{0.28cm}
+		
+		{\bfseries\color{bristolRed}
+			Example: heteroscedastic regression
+		}
+		\[
+		Y\mid X=x
+		\sim
+		\mathcal N\bigl(r(x),\sigma^2(x)\bigr).
+		\]
+		A model can learn both the conditional mean
+		and how dispersion changes with $x$.
+		
+		\vspace{0.15cm}
+		
+		{\scriptsize\color{bristolMuted}
+			Proper scoring rules reward truthful
+			probabilistic forecasts.
+			For classification, the Brier score
+			is another standard example.
+		}
+		
+		\refline{
+			Izbicki (2025), Secs. 3.1 and 3.3.
+		}
+		
+	\end{frame}
+	
+	
+	% ============================================================
+	% 3. NORMALIZING FLOWS AND RATIO TRICK
+	% ============================================================
+	\begin{frame}{Learning densities: flows and the ratio trick}
+		
+		\footnotesize
+		
+		{\bfseries\color{bristolRed}
+			Normalizing flows
+		}
+		
+		\medskip
+		
+		Transform a complicated distribution
+		into a simple reference density $p_0$.
+		\[
+		Z=T_x(Y),
+		\qquad Z\sim p_0.
+		\]
+		For an invertible differentiable transformation $T_x$,
+		the change-of-variables formula gives:
+		\[
+		\widehat f(y\mid x)
+		=
+		p_0(T_x(y))
+		\left|\det D_yT_x(y)\right|,
+		\]
+		where $D_yT_x(y)$ denotes the Jacobian matrix of $T_x$
+		with respect to $y$.
+		
+		\textbf{Example:}
+		$T_x(y)=(y-r(x))/\sigma(x)$
+		standardises a Gaussian response.
+		
+		\vspace{0.12cm}
+		
+		{\bfseries\color{bristolRed}
+			The density-ratio trick
+		}
+		
+		\medskip
+		
+		Instead of estimating a density directly,
+		train a classifier to distinguish
+		\textbf{real samples} ($S=1$)
+		from \textbf{reference samples} ($S=0$).
+		With balanced classes and the same feature marginal:
+		\[
+		\frac{f(y\mid x)}{g(y\mid x)}
+		=
+		\frac{P(S=1\mid x,y)}
+		{P(S=0\mid x,y)}.
+		\]
+		Thus, a probabilistic classifier
+		estimates the density ratio.
+		
+		\refline{
+			Izbicki (2025), Secs. 3.6--3.7.
+		}
+		
+	\end{frame}
+	
+	% ============================================================
+	% 4. QUANTILE REGRESSION
+	% ============================================================
+	\begin{frame}{Quantile regression: learning predictive tails}
+		
+		\footnotesize
+		
+		Rather than estimating the full conditional
+		density, we can estimate selected quantiles.	
+		\[
+		q_\alpha(x)
+		=
+		\inf\left\{
+		y:F(y\mid x)\geq\alpha
+		\right\}.
+		\]
+		{\bfseries\color{bristolRed}
+			How do we estimate them?
+		}
+		
+		Using the asymmetric \textbf{pinball loss}:
+		\[
+		\rho_\alpha(u)
+		=
+		u\bigl(\alpha-\mathbf 1_{\{u<0\}}\bigr).
+		\qquad
+		\widehat q_\alpha
+		\in
+		\arg\min_{g\in\mathcal H}
+		\sum_{i=1}^{n}
+		\rho_\alpha(y_i-g(x_i)).
+		\]
+		{\bfseries\color{bristolRed}
+			Example: a 90\% return prediction interval
+		}
+		\[
+		\widehat I_{0.90}(x)
+		=
+		[
+		\widehat q_{0.05}(x),
+		\widehat q_{0.95}(x)
+		].
+		\]
+		Suppose the estimated bounds are
+		$-3\%$ and $2\%$.
+		The model suggests a conditional 90\%
+		return range of $[-3\%,2\%]$.
+		
+		\vspace{0.1cm}
+		
+		\begin{center}
+			{\color{bristolBurgundy}\bfseries
+				Do nominal 90\% intervals
+				actually cover 90\% of future observations?
+			}
+		\end{center}
+		
+		\refline{
+			Izbicki (2025), Sec. 3.9.
+		}
+		
+	\end{frame}
+	
+	
+	% ============================================================
+	% 5. PIT AND RECALIBRATION
+	% ============================================================
+	\begin{frame}{Diagnostics: are probabilistic forecasts calibrated?}
+		
+		\footnotesize
+		
+		{\bfseries\color{bristolRed}
+			Probability Integral Transform (PIT)
+		}
+		On held-out observations $(x_i,y_i)$,
+		compute:
+		\[
+		u_i=\widehat F(y_i\mid x_i).
+		\]
+		If the conditional CDF is correct
+		and continuous, then
+		\[
+		U=\widehat F(Y\mid X)
+		\sim\operatorname{Unif}(0,1).
+		\]
+		\vspace{-0.65cm}
+		\begin{itemize}
+			
+			\item \textbf{Uniform PIT histogram:}
+			consistent with probabilistic calibration.
+			
+			\item \textbf{U-shaped histogram:}
+			predictions may be too narrow.
+			
+			\item \textbf{Central concentration:}
+			predictions may be too wide.
+			
+		\end{itemize}
+		
+		\vspace{0.12cm}
+		
+		{\bfseries\color{bristolRed}
+			Recalibration
+		}
+		
+		Let $\widehat G$ be the empirical CDF
+		of the PIT values. One correction is
+		\[
+		\widetilde F(y\mid x)
+		=
+		\widehat G\bigl(\widehat F(y\mid x)\bigr).
+		\]
+		{\scriptsize\color{bristolMuted}
+			Important: marginal PIT uniformity does not
+			guarantee correct conditional distributions
+			at every $x$.
+		}
+		
+		\refline{
+			Izbicki (2025), Secs. 4.1--4.2.
+		}
+		
+	\end{frame}
+	
+	
+	% ============================================================
+	% 6. CONFORMAL PREDICTION
+	% ============================================================
+	\begin{frame}{Conformal prediction: coverage guarantees}
+		
+		\footnotesize
+		
+		\textbf{Goal:} construct a prediction set
+		$C_\alpha(x)$ with reliable
+		out-of-sample coverage.
+		
+		{\bfseries\color{bristolRed}
+			Split conformal regression
+		}
+		
+		\begin{enumerate}
+			
+			\item Split observations into
+			training and calibration sets.
+			
+			\item Fit any regression model
+			$\widehat r$ on the training set.
+			
+			\item Compute calibration scores:
+			\[
+			s_i=|y_i-\widehat r(x_i)|.
+			\]
+			
+			\item Set $\widehat q$ to the corrected
+			empirical $(1-\alpha)$-quantile
+			of the calibration scores.
+			
+		\end{enumerate}
+		
+		\vspace{0.10cm}
+		
+		The resulting prediction interval is
+		\[
+		C_\alpha(x)=
+		[
+		\widehat r(x)-\widehat q,\,
+		\widehat r(x)+\widehat q
+		].
+		\]	
+		Under exchangeability:
+		\[
+		P\bigl(
+		Y_{n+1}\in C_\alpha(X_{n+1})
+		\bigr)
+		\geq 1-\alpha.
+		\]
+		
+		{\scriptsize\color{bristolMuted}
+			Finite-sample marginal coverage;
+			not guaranteed conditional coverage
+			for every feature value.
+		}
+		
+		\refline{
+			Izbicki (2025), Sec. 5.3.
+		}
+		
+	\end{frame}
+	
+	
+	% ============================================================
+	% 7. CONFORMAL EXAMPLE
+	% ============================================================
+	\begin{frame}{Example: conformalizing linear regression}
+		
+		\footnotesize
+		
+		{\bfseries\color{bristolRed}
+			Step 1. Fit a regression model
+		}
+		
+		\[
+		\widehat r(x)=
+		\widehat\beta_0+\widehat\beta_1x.
+		\]
+		Use separate calibration data
+		to compute absolute residuals.
+		
+		{\bfseries\color{bristolRed}
+			Step 2. Calibrate the uncertainty
+		}
+		
+		Suppose the nine ordered calibration scores are
+		\[
+		s_{(1)},\ldots,s_{(9)}
+		=
+		(0.1,0.2,0.3,0.4,0.5,
+		0.6,0.7,0.9,1.2).
+		\]
+		For target coverage $1-\alpha=0.80$:
+		\[
+		k=
+		\left\lceil(9+1)\times0.80\right\rceil
+		=8,
+		\qquad
+		\widehat q=s_{(8)}=0.9.
+		\]
+		
+		{\bfseries\color{bristolRed}
+			Step 3. Predict a new observation
+		}
+		
+		If $\widehat r(x_*)=5$:
+		\[
+		C_{0.20}(x_*)
+		=
+		[5-0.9,5+0.9]
+		=
+		[4.1,5.9].
+		\]
+		
+		\begin{center}
+			{\color{bristolBurgundy}\bfseries
+				We have calibrated the predictive
+				uncertainty, not just fitted the mean.
+			}
+		\end{center}
+		
+		\refline{
+			Izbicki (2025), Sec. 5.3.
+		}
+		
+	\end{frame}
+	
+	
+	% ============================================================
+	% 8. BAYESIAN PREDICTIVE UNCERTAINTY
+	% ============================================================
+	\begin{frame}{Bayesian prediction: two sources of uncertainty}
+		
+		\footnotesize
+		
+		Let $\theta\in\Theta$ denote uncertain
+		model parameters.
+		Bayesian inference gives
+		\[
+		\pi(\theta\mid\mathcal D)
+		\propto
+		L(\theta;\mathcal D)\pi_0(\theta).
+		\]
+		The posterior predictive density is
+		\[
+		f(y\mid x,\mathcal D)
+		=
+		\int_\Theta
+		f(y\mid x,\theta)
+		\pi(\theta\mid\mathcal D)\,d\theta.
+		\]
+		
+		{\bfseries\color{bristolRed}
+			Law of total variance
+		}
+		
+		Writing $\mathbb E_\pi$ and
+		$\operatorname{Var}_\pi$
+		for expectations under the posterior:
+		\[
+		\operatorname{Var}(Y\mid x,\mathcal D)
+		={}
+		\underbrace{
+			\mathbb E_\pi[
+			\operatorname{Var}(Y\mid x,\theta)]
+		}_{\text{Aleatoric}}+
+		\underbrace{
+			\operatorname{Var}_\pi(
+			\mathbb E[Y\mid x,\theta])
+		}_{\text{Epistemic}}.
+		\]
+		
+		{\bfseries\color{bristolRed}
+			Example: Bayesian linear regression
+		}
+		
+		For $Y=\theta^\top x+\varepsilon$,
+		with known noise variance
+		$\sigma_\varepsilon^2$:
+		\[
+		\operatorname{Var}(Y\mid x,\mathcal D)
+		=
+		x^\top\Sigma_{\theta\mid\mathcal D}x
+		+\sigma_\varepsilon^2.
+		\]
+		{\scriptsize\color{bristolMuted}
+			Ensembles similarly explore differences
+			across fitted models, although their
+			dispersion is not automatically a
+			calibrated posterior uncertainty.
+		}
+		
+		\refline{
+			Izbicki (2025), Secs. 6.1 and 6.6.
+		}
+		
+	\end{frame}
+	
+	
+	% ============================================================
+	% 9. GAUSSIAN PROCESSES
+	% ============================================================
+	\begin{frame}{Gaussian processes: distributions over functions}
+		
+		\footnotesize
+		
+		A Gaussian process places a probability
+		distribution over a regression function $h$:
+		\[
+		h\sim\mathcal{GP}(0,K),
+		\qquad
+		Y_i=h(x_i)+\varepsilon_i.
+		\]
+		Here $K(x,x')$ is a covariance kernel,
+		and $\varepsilon_i\sim
+		\mathcal N(0,\sigma_\varepsilon^2)$ independently.
+		
+		\vspace{0.20cm}
+		
+		{\bfseries\color{bristolRed}
+			Posterior prediction at a new point $x_*$
+		}
+		
+		Let
+		$\mathbf K_{ij}=K(x_i,x_j)$ and
+		$\mathbf k_*=(K(x_i,x_*))_{i=1}^n$.
+		\[
+		h(x_*)\mid\mathcal D
+		\sim
+		\mathcal N(m_*,v_*),
+		\]
+		\[
+		m_*
+		=
+		\mathbf k_*^\top
+		(\mathbf K+\sigma_\varepsilon^2I)^{-1}
+		\mathbf y,
+		\qquad
+		v_*
+		=
+		K(x_*,x_*)
+		-
+		\mathbf k_*^\top
+		(\mathbf K+\sigma_\varepsilon^2I)^{-1}
+		\mathbf k_*.
+		\]
+		
+		\vspace{0.15cm}
+		
+		For a future noisy observation:
+		\[
+		Y_*\mid x_*,\mathcal D
+		\sim
+		\mathcal N(
+		m_*,v_*+\sigma_\varepsilon^2).
+		\]
+		\begin{center}
+			{\color{bristolBurgundy}\bfseries
+				The kernel determines how information
+				transfers between input locations.
+			}
+		\end{center}
+		
+		\refline{
+			Izbicki (2025), Sec. 6.2.
+		}
+		
+	\end{frame}
+	
+	
+	% ============================================================
+	% 10. GAUSSIAN PROCESS EXAMPLE
+	% ============================================================
+	\begin{frame}{Example: how a Gaussian process expresses ignorance}
+		
+		\footnotesize
+		
+		{\bfseries\color{bristolRed}
+			Setup
+		}
+		
+		Consider a zero-mean GP with
+		squared-exponential kernel:
+		\[
+		K(x,x')
+		=
+		\exp\left(
+		-\frac{(x-x')^2}{2\ell^2}
+		\right).
+		\]
+		Suppose we observe a single noisy value $(x_1,y_1)=(0,1)$ with $\sigma_\varepsilon^2=0.25$.
+		
+		{\bfseries\color{bristolRed}
+			Prediction at the observed location
+		}
+		
+		Since $K(0,0)=1$:
+		\[
+		m(0)=\frac{1}{1.25}=0.8,
+		\qquad
+		v(0)=1-\frac{1}{1.25}=0.2.
+		\]
+		The data reduce our uncertainty
+		about the latent function near $x=0$.
+		
+		\vspace{0.10cm}
+		
+		{\bfseries\color{bristolRed}
+			Prediction far from the observation
+		}
+		
+		As $|x_*|\rightarrow\infty$:
+		\[
+		K(x_*,0)\rightarrow0
+		\quad\Longrightarrow\quad
+		m_*\rightarrow0,\qquad
+		v_*\rightarrow1.
+		\]
+		The posterior approaches the prior
+		where the data provide little information.
+		
+		\vspace{0.1cm}
+		
+		\begin{center}
+			{\color{bristolBurgundy}\bfseries
+				Less data support $\longrightarrow$
+				greater epistemic uncertainty.
+			}
+		\end{center}
+		
+		\refline{
+			Izbicki (2025), Sec. 6.2.
+		}
+		
+	\end{frame}
+	
+	
+	% ============================================================
+	% SECTION 5 — QUANTITATIVE FINANCE
+	% ============================================================
+	\section{UQ in Quantitative Finance}
+	
+	% ------------------------------------------------------------
+	\begin{frame}{Why does UQ matter to quantitative finance?}
+		
+		Financial markets are \textbf{complex systems}, and the models
+		used to describe them provide only an approximation
+		of their underlying dynamics.
+		
+		\vspace{0.05cm}
+		
+		Uncertainty arises not only from the randomness of market
+		outcomes, but also from limited information, parameter
+		estimation, model assumptions and changing market conditions.
+		
+		\vspace{0.05cm}
+		
+		\textbf{Uncertainty quantification can support:}
+		
+		\begin{itemize}
+			\item \textbf{Forecasting:} assessing the reliability
+			of predictions beyond point estimates.
+			
+			\item \textbf{Risk management:} quantifying potential
+			losses and uncertainty in risk estimates.
+			
+			\item \textbf{Asset pricing:} accounting for uncertain
+			parameters and model assumptions.
+			
+			\item \textbf{Portfolio management:} constructing
+			robust investment and allocation strategies.
+			
+			\item \textbf{Trading and decision-making:} evaluating
+			the reliability of signals and deciding when to act.
+		\end{itemize}
+		
+	\end{frame}	
+	% ------------------------------------------------------------
+	% ------------------------------------------------------------
+	\begin{frame}{Case study A: forecasting in quantitative finance}
+		
+		\footnotesize
+		
+		Financial forecasting aims to predict future market
+		quantities using the information available at the present
+		time. Its main applications include:
+		
+		\begin{itemize}
+			\item \textbf{Trading:} predicting returns, price movements
+			and identifying trading opportunities.
+			
+			\item \textbf{Risk management:} forecasting volatility,
+			potential losses and extreme market events.
+			
+			\item \textbf{Portfolio management:} estimating future
+			returns, correlations and risks for asset allocation.
+			
+			\item \textbf{Market microstructure:} predicting liquidity,
+			order flow and trading volumes.
+		\end{itemize}
+		
+		Let $\mathcal{F}_t$ denote the information available at time
+		$t$. A point forecast under squared-error loss aims to
+		estimate
+		\[
+		\widehat{Y}_{t+h\mid t}
+		\approx
+		\mathbb{E}[Y_{t+h}\mid\mathcal{F}_t].
+		\]
+		However, a point prediction does not describe the uncertainty
+		associated with future outcomes. Ideally, we would estimate
+		the predictive distribution
+		\[
+		F_{t+h\mid t}(y)
+		=
+		P(Y_{t+h}\leq y\mid\mathcal{F}_t),
+		\]
+		or construct prediction intervals with reliable coverage. However, there are \textbf{distribution shifts}.
+	\end{frame}
+	
+	% ------------------------------------------------------------
+	\begin{frame}{Case study A: volatility forecasting under distribution shift}
+		
+		\footnotesize
+		
+		Given a stock price $P_t$, the objective is to forecast
+		its squared return as a proxy for volatility:
+		\[
+		R_t=\frac{P_t-P_{t-1}}{P_{t-1}},
+		\qquad V_t=R_t^2.
+		\]
+		
+		\textbf{Baseline model: GARCH(1,1).}
+		\[
+		R_t=\sigma_t\varepsilon_t,
+		\qquad \varepsilon_t\sim\mathcal{N}(0,1),
+		\]
+		\[
+		\sigma_t^2=\omega+aR_{t-1}^2+b\sigma_{t-1}^2.
+		\]
+		The model is fitted over a rolling window of 1,250 trading
+		days to obtain a variance forecast $\widehat{\sigma}_t^2$.
+		
+		\medskip
+		
+		\textbf{UQ: adaptive conformal inference.}
+		Prediction sets are constructed from normalised forecast errors:
+		\[
+		s_t(v)=\frac{|v-\widehat{\sigma}_t^2|}
+		{\widehat{\sigma}_t^2},
+		\qquad
+		\widehat C_t(\alpha_t)
+		=\{v\geq 0:s_t(v)\leq q_t(1-\alpha_t)\},
+		\]
+		where $q_t$ is the empirical quantile function of past scores.
+		The calibration parameter is updated online:
+		\[
+		\alpha_{t+1}
+		=\alpha_t+\gamma
+		\left(\alpha-
+		\mathbf{1}_{\{V_t\notin\widehat C_t(\alpha_t)\}}\right).
+		\]
+		By dynamically tuning the step size $\gamma$, the authors
+		achieve empirical coverage close to $90\%$ even under
+		distribution shifts.
+		
+		\refline{
+			Gibbs \& Cand\`es (2024)
+		}
+	\end{frame}
+	% ------------------------------------------------------------
+	% ------------------------------------------------------------
+	\begin{frame}{Case study B: asset dynamics and delta hedging}
+		
+		\small
+		
+		Under the Black--Scholes assumptions, the price of a
+		non-dividend-paying asset follows a geometric Brownian motion:
+		\[
+		dS_t=\mu S_t\,dt+\sigma S_t\,dW_t,
+		\]
+		where $\mu$ is the expected rate of return and $\sigma$
+		is the volatility of the underlying asset. Consider a European call option with strike $K$ and
+		maturity $T$, whose terminal payoff is
+		\[
+		C(T,S_T)=(S_T-K)^+.
+		\]
+		By Itô's lemma, the option price evolves according to
+		\[
+		dC=
+		\left(
+		\frac{\partial C}{\partial t}
+		+\mu S_t\frac{\partial C}{\partial S}
+		+\frac{1}{2}\sigma^2 S_t^2
+		\frac{\partial^2 C}{\partial S^2}
+		\right)dt
+		+\sigma S_t\frac{\partial C}{\partial S}\,dW_t.
+		\]
+		\textbf{Delta hedging.}
+		By holding
+		\[
+		\Delta_t=\frac{\partial C}{\partial S}(t,S_t)
+		\]
+		units of the underlying asset, we can replicate the
+		stochastic component of the option price. The remaining position is locally risk-free and,
+		by absence of arbitrage, must earn the risk-free rate.
+		
+	\end{frame}
+	
+	% ------------------------------------------------------------
+	\begin{frame}{Case study B: the Black--Scholes pricing model}
+		
+		\small
+		
+		A self-financing replicating portfolio consists of
+		$\Delta_t$ units of the underlying asset and
+		$C-\Delta_t S_t$ invested in the risk-free account:
+		\[
+		dC=\Delta_t\,dS_t
+		+r(C-\Delta_t S_t)\,dt.
+		\]
+		
+		Substituting the asset dynamics and applying Itô's lemma,
+		we obtain the \textbf{Black--Scholes PDE}:
+		\[
+		\frac{\partial C}{\partial t}
+		+\frac{1}{2}\sigma^2S^2
+		\frac{\partial^2 C}{\partial S^2}
+		+rS\frac{\partial C}{\partial S}
+		-rC=0,
+		\]
+		with terminal condition $C(T,S)=(S-K)^+$. Equivalently, under the risk-neutral measure $\mathbb Q$,
+		\[
+		C(t,S_t)
+		=e^{-r(T-t)}
+		\mathbb E_{\mathbb Q}
+		\left[(S_T-K)^+\mid S_t\right].
+		\]
+		Writing $\tau=T-t$, the closed-form solution is
+		\[
+		C_{\mathrm{BS}}
+		=C(S_t,K,\tau,r,\sigma)=S_t\Phi(d_1)-Ke^{-r\tau}\Phi(d_2),
+		\]
+		where $\Phi$ is the standard normal CDF and
+		\[
+		d_1=
+		\frac{\log(S_t/K)+(r+\sigma^2/2)\tau}
+		{\sigma\sqrt{\tau}},
+		\qquad
+		d_2=d_1-\sigma\sqrt{\tau}.
+		\]
+	\end{frame}
+	
+	% ------------------------------------------------------------
+	\begin{frame}{Case study B: option prices under uncertain inputs}
+		
+		\small
+		
+		The Black--Scholes formula provides a unique option price $C_{\mathrm{BS}}$
+		conditional on its model assumptions and input parameters. However, volatility is not directly observable and must be
+		estimated from historical data or inferred from market prices.
+		Uncertainty about volatility therefore induces uncertainty
+		about the model price.
+		
+		\medskip
+		
+		\textbf{Sensitivity analysis.}
+		The sensitivity of the option price to volatility is
+		measured by Vega:
+		\[
+		\mathrm{Vega}
+		=\frac{\partial C_{\mathrm{BS}}}{\partial\sigma}
+		=S_t\sqrt{\tau}\,\phi(d_1),
+		\]
+		where $\phi$ is the standard normal density. Locally, $\Delta C_{\mathrm{BS}}
+		\approx \mathrm{Vega}\,\Delta\sigma$.
+		
+		\textbf{Uncertainty propagation.}
+		Instead of using a single volatility estimate, consider
+		a plausible interval $\sigma\in[\underline{\sigma},
+		\overline{\sigma}]$. Since Vega is positive,
+		\[
+		C_{\mathrm{BS}}\in
+		\left[
+		C_{\mathrm{BS}}(\underline{\sigma}),
+		C_{\mathrm{BS}}(\overline{\sigma})
+		\right],
+		\]
+		holding all other inputs fixed. This quantifies parameter uncertainty within the model,
+		but does not account for uncertainty about the validity
+		of the Black--Scholes assumptions themselves.
+		
+		\refline{
+			Avellaneda, Levy \& Par\'as (1995)
+		}
+		
+	\end{frame}
+	
+	% ------------------------------------------------------------
+% ------------------------------------------------------------
+\begin{frame}{Case study C: predicting financial distress}
+	
+	\small
+	
+	Anticipating whether a company will experience financial
+	distress is a fundamental problem in credit risk,
+	investment analysis and financial decision-making. Given a vector of financial indicators $x$, such as
+	profitability, liquidity, leverage and cash flows,
+	we seek to predict
+	\[
+	Y\in\{0,1\},
+	\qquad
+	1:\text{financial distress},
+	\quad 0:\text{healthy}.
+	\]
+	{\bfseries\color{bristolRed}
+		Conventional approaches
+	}
+	
+	\begin{itemize}
+		\item Statistical models: discriminant analysis,
+		logistic regression and Probit models.
+		
+		\item Machine learning: neural networks,
+		support vector machines and decision trees.
+		
+		\item Ensemble methods: combining multiple
+		predictive models to improve accuracy and stability.
+	\end{itemize}
+	
+	For instance, given $M$ probabilistic classifiers,
+	a simple combination is
+	\[
+	\widehat p_{\mathrm{ens}}(x)
+	=
+	\sum_{j=1}^{M}w_j\widehat p_j(x),
+	\qquad w_j\geq 0,\quad \sum_{j=1}^{M}w_j=1.
+	\]
+	\begin{center}
+		{\bfseries\color{bristolBurgundy}
+			But how should we combine predictions
+			from models with different uncertainties?
+		}
+	\end{center}
+	
+	\vspace{-0.2cm}
+	
+	\refline{Xiao, Yang, Pang \& Dang (2012).}
+	
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Case study C: from predictions to evidence}
+	
+	\footnotesize
+	
+	Conventional combination methods have several limitations:
+	
+	\begin{itemize}
+		\item Majority voting may ignore differences
+		in model reliability.
+		
+		\item Some Bayesian combination methods rely on
+		conditional independence assumptions.
+		
+		\item Averaging probabilities may conceal disagreement
+		and does not explicitly represent ignorance.
+	\end{itemize}
+	
+	Consider two equally weighted classifiers:
+	\[
+	\begin{array}{c|ccc}
+		& \widehat p_1 & \widehat p_2 & \widehat p_{\mathrm{ens}}\\
+		\hline
+		\text{Case I}  & 0.5 & 0.5 & 0.5\\
+		\text{Case II} & 0.9 & 0.1 & 0.5
+	\end{array}
+	\]
+	The same aggregated probability conceals two
+	very different situations.
+	
+	{\bfseries\color{bristolRed}
+		An alternative paradigm
+	}
+	
+	We need a framework to determine model weights and fuse predictions: we need to reason explicitly about
+	evidence, partial belief and remaining ignorance.
+	
+	\begin{center}
+		{\bfseries\color{bristolBurgundy}
+			What if uncertainty could be represented
+			by something more general than a probability measure?
+		}
+	\end{center}
+	
+	\refline{Xiao, Yang, Pang \& Dang (2012).}
+	
+\end{frame}
+	
+	% ============================================================
+	% SECTION 6 — HANDS-ON PYTHON WORKSHOP
+	% ============================================================
+	\section{Hands-on Python Workshop}
+	% ------------------------------------------------------------
+	\begin{frame}{Python workshop: from models to uncertainty}
+		
+		\begin{center}
+			
+			\begin{tabular}{p{.82\textwidth}r}
+				\toprule
+				\textbf{Exercise} & \textbf{Time}\\
+				\midrule
+				
+				1. Volatility forecasting with GARCH and
+				adaptive conformal prediction & 20 min\\[0.15cm]
+				
+				2. Robust option pricing under parameter
+				and model uncertainty & 15 min\\[0.15cm]
+				
+				3. Financial distress prediction and
+				classifier fusion with evidence theory & 10 min\\
+				
+				\bottomrule
+			\end{tabular}
+			
+		\end{center}
+		
+		\vspace{0.30cm}
+		
+		{\bfseries\color{bristolRed}
+			What are we going to do?
+		}
+		
+		\begin{itemize}
+			\setlength{\itemsep}{0.15cm}
+			
+			\item Fit financial models and generate predictions.
+			
+			\item Implement uncertainty quantification techniques
+			through guided Python notebooks.
+			
+			\item Visualise, compare and interpret the results
+			under different market conditions.
+			
+			\item Discuss how uncertainty can inform
+			financial decision-making.
+			
+		\end{itemize}
+		
+	\end{frame}
+	
+	% ------------------------------------------------------------
+% ------------------------------------------------------------
+\begin{frame}{Exercise 1: predictive uncertainty on financial time series}
+	
+	\begin{enumerate}
+		\setlength{\itemsep}{0.20cm}
+		
+		\item Fit a GARCH(1,1) model and generate
+		one-step-ahead volatility forecasts.
+		
+		\item Construct classical conformal prediction
+		intervals under stable market conditions.
+		
+		\item Investigate how distribution shifts and
+		changing market regimes affect predictive coverage.
+		
+		\item Implement adaptive conformal inference
+		to dynamically recalibrate prediction intervals.
+		
+		\item Compare classical, rolling and adaptive
+		conformal methods in terms of coverage and
+		interval width.
+		
+		\item Discuss how predictive uncertainty can inform
+		financial risk management and decision-making.
+		
+	\end{enumerate}
+	
+\end{frame}
+	% ------------------------------------------------------------
+	\begin{frame}{Exercise 2: option pricing under uncertain volatility}
+		
+		\begin{enumerate}
+			\setlength{\itemsep}{0.20cm}
+			
+			\item Construct a bull call spread and compute its
+			price using the Black--Scholes model.
+			
+			\item Propagate uncertainty about a constant
+			volatility parameter through the pricing formula.
+			
+			\item Introduce the uncertain volatility model,
+			allowing volatility to vary within prescribed bounds.
+			
+			\item Compute robust pricing bounds using
+			a trinomial tree.
+			
+			\item Visualise and compare the resulting pricing
+			regions under different modelling assumptions.
+			
+			\item Discuss the implications for robust pricing
+			and hedging.
+			
+		\end{enumerate}
+		
+		
+	\end{frame}
+	
+	% ------------------------------------------------------------
+	\begin{frame}{Exercise 3: financial evidence fusion}
+		
+		\begin{enumerate}
+			\setlength{\itemsep}{0.20cm}
+			
+			\item Train three machine learning models to
+			predict corporate financial distress.
+			
+			\item Combine their predictions using conventional
+			ensemble methods: majority voting and probability averaging.
+			
+			\item Introduce mass functions and represent
+			model reliability and remaining ignorance.
+			
+			\item Implement Dempster's rule of combination
+			and explore the conflict between sources.
+			
+			\item Compute and visualise belief and plausibility
+			intervals for individual companies.
+			
+			\item Compare predictive performance and explore
+			financial decision-making with abstention.
+			
+		\end{enumerate}
+		
+	\end{frame}
+	
+	% ============================================================
+	% SECTION — INTRODUCTION TO EVIDENCE THEORY
+	% ============================================================
+	
+	\section{Alternative Theories: Evidence Theory}
+	
+	
+	% ============================================================
+	% 1. MOTIVATION
+	% ============================================================
+	\begin{frame}{Why do we need Evidence Theory?}
+		
+		\small
+		
+		\begin{center}
+			{\large
+				Probability is mathematically precise,
+				but \textbf{what does it mean to assign
+					an exact probability?}
+			}
+		\end{center}
+		
+		\begin{columns}[T,onlytextwidth]
+			
+			\begin{column}{0.52\textwidth}
+				
+				{\bfseries\color{bristolRed}
+					The problem
+				}
+
+				\begin{itemize}
+					\setlength{\itemsep}{0.18cm}
+					
+					\item Probability admits
+					\textbf{different interpretations}.
+					
+					\item Evidence can be
+					\textbf{incomplete, ambiguous
+						or set-valued}.
+					
+					\item Assigning one precise
+					distribution may require
+					additional assumptions.
+					
+				\end{itemize}
+				
+				{\bfseries\color{bristolRed}
+					Dempster--Shafer's idea
+				}
+
+				Represent the \textbf{support provided
+					by evidence} without necessarily
+				allocating it to individual hypotheses.
+				
+			\end{column}
+			
+			\begin{column}{0.44\textwidth}
+				
+				\centering
+				
+				\includegraphics[
+				width=\linewidth,
+				height=3.65cm,
+				keepaspectratio
+				]{assets/creencia-conocimiento-evidencia.png}
+				
+				\begin{center}
+					{\color{bristolBurgundy}\bfseries
+						Can we represent partial evidence
+						without imposing unjustified precision?
+					}
+				\end{center}
+				
+			\end{column}
+			
+		\end{columns}
+		
+		\refline{
+			Cuzzolin (2021), Ch. 1;
+			Shafer (1976).
+		}
+		
+	\end{frame}
+	
+	
+	% ============================================================
+	% 2. BASIC MATHEMATICAL CONSTRUCTION
+	% ============================================================
+	\begin{frame}{From evidence to belief: the basic framework}
+		
+		\footnotesize
+		\setlength{\abovedisplayskip}{4pt}
+		\setlength{\belowdisplayskip}{4pt}
+		
+		{\bfseries\color{bristolRed}
+			Two different spaces
+		}
+		
+		\vspace{0.08cm}
+		
+		\begin{itemize}
+			\setlength{\itemsep}{0.06cm}
+			
+			\item $(\Omega,\mathcal F,P)$:
+			probability space describing
+			the \textbf{source of evidence}.
+			
+			\item $\Theta=\{\theta_1,\ldots,\theta_n\}$:
+			\textbf{frame of discernment},
+			containing mutually exclusive hypotheses.
+			
+		\end{itemize}
+		
+		\vspace{0.20cm}
+		
+		{\bfseries\color{bristolRed}
+			Multivalued mapping
+		}
+		\[
+		\Gamma:\Omega\longrightarrow
+		2^\Theta\setminus\{\varnothing\}
+		\]
+		Each $\omega$ identifies a
+		\textbf{set of compatible hypotheses},
+		rather than necessarily one hypothesis.
+		
+		\vspace{0.16cm}
+		
+		\begin{columns}[c,onlytextwidth]
+			
+			\begin{column}{0.47\textwidth}
+				
+				{\bfseries\color{bristolRed}
+					Basic probability assignment
+				}
+				\[
+				m(A)=P(\Gamma=A),
+				\qquad A\subseteq\Theta.
+				\]
+				
+				\[
+				m(\varnothing)=0,
+				\qquad
+				\sum_{A\subseteq\Theta}m(A)=1.
+				\]
+				Sets with $m(A)>0$ are
+				called \textbf{focal sets}.
+				
+			\end{column}
+			
+			\begin{column}{0.51\textwidth}
+				
+				\centering
+				
+				\includegraphics[
+				width=\linewidth,
+				height=2.25cm,
+				keepaspectratio
+				]{assets/conjunto-aleatorio-testigo.png}
+				
+				{\scriptsize\color{bristolMuted}
+					A witness provides evidence
+					about possible suspects.
+				}
+				
+			\end{column}
+			
+		\end{columns}
+		
+		\refline{
+			Cuzzolin (2021), Secs. 2.1--2.2 and 3.1.
+		}
+		
+	\end{frame}
+	
+	
+	% ============================================================
+	% 3. THE DIE EXAMPLE
+	% ============================================================
+	\begin{frame}{Example: a die with incomplete observations}
+		
+		\footnotesize
+		\setlength{\abovedisplayskip}{3pt}
+		\setlength{\belowdisplayskip}{3pt}
+		
+		Consider
+		$\Theta=\{1,2,3,4,5,6\}$.
+		
+		\vspace{0.17cm}
+		
+		\begin{columns}[T,onlytextwidth]
+			
+			\begin{column}{0.48\textwidth}
+				
+				{\bfseries\color{bristolRed}
+					Classical probability
+				}
+				
+				\vspace{0.07cm}
+				
+				A random variable maps
+				outcomes to individual values:
+				\[
+				X:\Omega\longrightarrow\Theta.
+				\]
+				\includegraphics[
+				width=\linewidth,
+				height=2.0cm,
+				keepaspectratio
+				]{assets/dado-variable-aleatoria.png}
+				
+			\end{column}
+			
+			\hfill
+			
+			\begin{column}{0.48\textwidth}
+				
+				{\bfseries\color{bristolRed}
+					Evidence Theory
+				}
+				
+				\vspace{0.07cm}
+				
+				A multivalued observation may identify
+				only a subset of values:
+				\[
+				\Gamma:\Omega\longrightarrow2^\Theta.
+				\]
+				\includegraphics[
+				width=\linewidth,
+				height=2.0cm,
+				keepaspectratio
+				]{assets/dado-oculto-conjunto-aleatorio.png}
+				
+			\end{column}
+			
+		\end{columns}
+		
+		\vspace{0.24cm}
+		
+		{\bfseries\color{bristolRed}
+			Illustrative reporting mechanism
+		}
+		
+		Suppose a fair die is observed by a sensor
+		that reports $\{1,2\}$ for outcomes $1$ or $2$,
+		and otherwise reports only $\Theta$.
+		\[
+		m(\{1,2\})=\frac13,
+		\qquad
+		m(\Theta)=\frac23.
+		\]
+		
+		\vspace{0.14cm}
+		
+		\refline{
+			Cuzzolin (2021), Chs. 2--3.
+		}
+		
+	\end{frame}
+	
+	
+	% ============================================================
+	% 4. BELIEF AND PLAUSIBILITY
+	% ============================================================
+	
+	\begin{frame}{Belief, plausibility and Bayesian special cases}
+		
+		\footnotesize
+		\setlength{\abovedisplayskip}{3pt}
+		\setlength{\belowdisplayskip}{3pt}
+		
+		% DEFINITIONS
+		For any $A\subseteq\Theta$, define:
+		
+		\vspace{0.16cm}
+		
+		\begin{columns}[T,onlytextwidth]
+			
+			\begin{column}{0.48\textwidth}
+				
+				{\bfseries\color{bristolRed}
+					Belief function
+				}
+				\[
+				\operatorname{Bel}(A)
+				=\sum_{B\subseteq A}m(B)
+				\]
+				{\scriptsize
+					Evidence fully supporting $A$.
+				}
+				
+			\end{column}
+			
+			\hfill
+			
+			\begin{column}{0.48\textwidth}
+				
+				{\bfseries\color{bristolRed}
+					Plausibility function
+				}
+				\[
+				\operatorname{Pl}(A)
+				=\sum_{B\cap A\neq\varnothing}m(B)
+				\]
+				{\scriptsize
+					Evidence compatible with $A$.
+				}
+				
+			\end{column}
+			
+		\end{columns}
+		
+		\vspace{0.12cm}
+		
+		\begin{center}
+			\[
+			\boxed{
+				\operatorname{Pl}(A)
+				=1-\operatorname{Bel}(A^c),
+				\qquad
+				\operatorname{Bel}(A)
+				\leq\operatorname{Pl}(A).}
+			\]
+		\end{center}
+		
+		\vspace{0.15cm}
+		
+		% EXAMPLE AND SPECIAL CASES
+		\begin{columns}[T,onlytextwidth]
+			
+			\begin{column}{0.45\textwidth}
+				
+				{\bfseries\color{bristolRed}
+					Example: the die
+				}
+				
+				\vspace{0.12cm}
+				
+				Recall that
+				\[
+				m(\{1,2\})=\frac13,
+				\qquad
+				m(\Theta)=\frac23.
+				\]
+				For $A=\{1,2\}$:
+				\[
+				\operatorname{Bel}(A)=\frac13,
+				\qquad
+				\operatorname{Pl}(A)=1.
+				\]
+				
+			\end{column}
+			
+			\hfill
+			
+			\begin{column}{0.51\textwidth}
+				
+				{\bfseries\color{bristolRed}
+					Important special cases
+				}
+				
+				\vspace{0.14cm}
+				
+				\textbf{Bayesian belief:}
+				masses only on singletons.
+				\[
+				\operatorname{Bel}(A)
+				=\operatorname{Pl}(A)=P(A).
+				\]
+				
+				\vspace{0.10cm}
+				
+				\textbf{Vacuous belief:}
+				$m(\Theta)=1$.
+				\[
+				\operatorname{Bel}(A)=0,\quad
+				\operatorname{Pl}(A)=1
+				\]
+				{\scriptsize
+					for $\varnothing\neq A\subsetneq\Theta$.
+				}
+				
+			\end{column}
+			
+		\end{columns}
+		
+		\refline{
+			Cuzzolin (2021), Sec. 2.2.
+		}
+		
+	\end{frame}
+	
+	
+	% ============================================================
+	% 5. COMBINATION AND SIMPLE SUPPORT
+	% ============================================================
+	\begin{frame}{Combining different sources of evidence}
+		
+		\footnotesize
+		\setlength{\abovedisplayskip}{3pt}
+		\setlength{\belowdisplayskip}{3pt}
+		
+		Suppose two sources provide mass functions
+		$m_1$ and $m_2$ on the same frame $\Theta$.
+		
+		\vspace{0.1cm}
+		
+		\begin{columns}[c,onlytextwidth]
+			
+			\begin{column}{0.52\textwidth}
+				
+				{\bfseries\color{bristolRed}
+					Dempster's combination rule
+				}
+				
+				\vspace{0.06cm}
+				
+				For $A\neq\varnothing$:
+				\[
+				(m_1\oplus m_2)(A)
+				=
+				\frac{
+					\sum_{B\cap C=A}m_1(B)m_2(C)
+				}{1-K},
+				\]
+				where the \textbf{conflict} is
+				\[
+				K=\sum_{B\cap C=\varnothing}
+				m_1(B)m_2(C).
+				\]
+				The rule requires $K<1$
+				and suitable assumptions
+				about the evidence sources.
+				
+			\end{column}
+			
+			\begin{column}{0.46\textwidth}
+				
+				\centering
+				
+				\includegraphics[
+				width=\linewidth,
+				height=3.70cm,
+				keepaspectratio
+				]{assets/dos-fuentes-evidencia.png}
+				
+			\end{column}
+			
+		\end{columns}
+		
+		\vspace{0.22cm}
+		
+		{\bfseries\color{bristolRed}
+			Simple and separable support
+		}
+		
+		A simple support mass function has
+		\[
+		m(A)=s,\qquad m(\Theta)=1-s,
+		\quad
+		\varnothing\neq A\subsetneq\Theta.
+		\]
+		\textbf{Separable support functions}
+		arise from combinations of such elementary
+		contributions; not all belief functions are separable.
+		
+		\refline{
+			Cuzzolin (2021), Secs. 2.3--2.4.
+		}
+		
+	\end{frame}
+	
+	
+	% ============================================================
+	% 6. INTUITION, GENERALISATIONS AND LIMITATIONS
+	% ============================================================
+	\begin{frame}{What does Evidence Theory really offer?}
+		
+		\footnotesize
+		\setlength{\abovedisplayskip}{3pt}
+		\setlength{\belowdisplayskip}{3pt}
+		
+		\begin{columns}[T,onlytextwidth]
+			
+			\begin{column}{0.48\textwidth}
+				
+				{\bfseries\color{bristolRed}
+					Evidence and conflict
+				}
+				
+				\vspace{0.14cm}
+				
+				\includegraphics[
+				width=\linewidth,
+				height=3.80cm,
+				keepaspectratio
+				]{assets/tabla-combinacion-dempster.png}
+				
+				\vspace{0.06cm}
+				
+				In this example, incompatible
+				intersections generate conflict:
+				\[
+				K=0.7\times0.6=0.42.
+				\]
+				Dempster's rule normalises
+				the remaining mass by $1-K$.
+				
+			\end{column}
+			
+			\hfill
+			
+			\begin{column}{0.49\textwidth}
+				
+				{\bfseries\color{bristolRed}
+					Why is it useful?
+				}
+				
+				\vspace{0.10cm}
+				
+				\begin{itemize}
+					\setlength{\itemsep}{0.11cm}
+					
+					\item Represents
+					\textbf{partial knowledge}
+					and ignorance explicitly.
+					
+					\item Generalises
+					\textbf{Bayesian probabilities}
+					through singleton focal sets.
+					
+					\item Includes
+					\textbf{possibility measures}
+					through consonant plausibility.
+					
+					\item Relates to
+					\textbf{lower and upper probabilities}.
+					
+				\end{itemize}
+				
+				\vspace{0.18cm}
+				
+				{\bfseries\color{bristolRed}
+					What makes it difficult?
+				}
+				
+				\vspace{0.08cm}
+				
+				\begin{itemize}
+					\setlength{\itemsep}{0.09cm}
+					
+					\item Choosing justified
+					mass assignments.
+					
+					\item Handling conflict
+					and dependent sources.
+					
+					\item Computational complexity:
+					up to $2^{|\Theta|}$ subsets.
+					
+				\end{itemize}
+				
+			\end{column}
+			
+		\end{columns}
+		
+		
+		\refline{
+			Cuzzolin (2021), Chs. 2--3.
+		}
+		
+	\end{frame}
+	
+	
+	% ============================================================
+	% SECTION 7 — READINGS AND COLLABORATION
+	% ============================================================
+	\section{Further Exploration and Collaboration}
+	
+% ------------------------------------------------------------
+% MY RESEARCH — COLLECTIVE INTELLIGENCE
+% ------------------------------------------------------------
+\begin{frame}{My research: uncertainty in collective intelligence}
+	
+	\small
+	
+	\textbf{Collective intelligence} studies how groups of
+	interacting agents can collectively learn, adapt and make
+	decisions using distributed information.
+	
+	\vspace{0.25cm}
+	
+	\begin{columns}[T,onlytextwidth]
+		
+		\begin{column}{0.49\textwidth}
+			
+			{\bfseries\color{bristolRed}
+				Some questions I am interested in:
+			}
+			
+			\begin{itemize}
+				\setlength{\itemsep}{0.15cm}
+				
+				\item Reasoning and learning under
+				uncertainty and incomplete information.
+				
+				\item Individual and collective adaptation
+				in changing environments.
+				
+				\item Heterogeneity in agents' beliefs,
+				behaviour and learning mechanisms.
+				
+				\item Emergence of robust collective decisions.
+				
+			\end{itemize}
+			
+		\end{column}
+		
+		\begin{column}{0.48\textwidth}
+			
+			\centering
+			
+			\includegraphics[width=\linewidth]
+			{assets/swarm-robotics.jpg}
+			
+			\vspace{0.12cm}
+			
+			{\footnotesize\color{bristolMuted}
+				Swarm robotics: a physical testbed
+				for collective intelligence.
+			}
+			
+		\end{column}
+		
+	\end{columns}
+	
+	\vspace{0.25cm}
+	
+	I am currently exploring these questions with a particular
+	focus on \textbf{swarm robotics}, drawing on research by
+	Prof.\ Jonathan Lawry and Dr.\ Edmund Hunt.
+	
+\end{frame}
+
+% ------------------------------------------------------------
+% AI FOR COLLECTIVE INTELLIGENCE
+% ------------------------------------------------------------
+\begin{frame}{Collective intelligence beyond robotics: AI4CI}
+	
+	\small
+	
+	\begin{columns}[T,onlytextwidth]
+		
+		\begin{column}{0.55\textwidth}
+			
+			The \textbf{AI for Collective Intelligence (AI4CI)}
+			Hub is a \pounds12 million UKRI-funded research
+			initiative led by the University of Bristol.
+			
+			\vspace{0.20cm}
+			
+			{\bfseries\color{bristolRed}
+				Main application domains
+			}
+			
+			\begin{itemize}
+				\setlength{\itemsep}{0.10cm}
+				
+				\item Environmental intelligence
+				\item Healthcare ecosystems
+				\item Pandemic resilience
+				\item Smart city design
+				\item \textbf{\color{bristolRed}Financial stability}
+				
+			\end{itemize}
+			
+		\end{column}
+		
+		\begin{column}{0.42\textwidth}
+			
+			\centering
+			
+			\includegraphics[width=\linewidth]
+			{assets/ai4ci.png}
+			
+			\vspace{0.35cm}
+			
+			{\bfseries\color{bristolBurgundy}
+				Seven UK universities
+			}
+			
+			\vspace{0.12cm}
+			
+			{\footnotesize
+				Bristol, Bath, Cardiff, Exeter,\\
+				Glasgow, UCL and Ulster.
+			}
+			
+		\end{column}
+		
+	\end{columns}
+	
+	\vspace{0.22cm}
+	
+	{\bfseries\color{bristolRed}
+		What about finance?
+	}
+	
+	Financial markets are themselves complex collective
+	systems, where heterogeneous agents interact, exchange
+	information and make decisions under uncertainty.
+	
+	\refline{
+		AI for Collective Intelligence Hub:
+		\href{https://ai4ci.ac.uk/}{ai4ci.ac.uk}
+	}
+	
+\end{frame}
+	% ------------------------------------------------------------
+	% CLOSING INVITATION
+	% ------------------------------------------------------------
+% ------------------------------------------------------------
+\begin{frame}{An invitation to collaborate with UPC Quant}
+	
+	\small
+	
+	{\bfseries\color{bristolRed}
+		From a workshop to a joint research project
+	}
+	
+	Following conversations with the \textbf{UPC Quant board},
+	I would be glad to explore a collaborative research project
+	with interested students and members, bringing together
+	uncertainty quantification, machine learning and finance.
+	
+	\vspace{0.25cm}
+	
+	{\bfseries\color{bristolRed}
+		Potential research directions
+	}
+	
+	\begin{itemize}
+		\setlength{\itemsep}{0.12cm}
+		
+		\item Uncertainty quantification in financial forecasting.
+		
+		\item Robust and calibrated machine learning models.
+		
+		\item Derivative pricing under parameter and model uncertainty.
+		
+		\item Information fusion and decision-making under uncertainty.
+		
+		\item Collective intelligence and multi-agent financial systems.
+		
+	\end{itemize}
+	
+	\vspace{0.15cm}
+	
+	The research direction is open to discussion.
+	
+	% HANDWRITTEN ANNOTATION
+	\begin{tikzpicture}[remember picture,overlay]
+		\node[
+		font=\augiehand\fontsize{12}{16}\selectfont,
+		text=annotationred,
+		rotate=-4,
+		align=center,
+		anchor=center
+		] at ([xshift=-3.0cm,yshift=-1.2cm]current page.east)
+		{Gonna be hard\\but rewarding!};
+	\end{tikzpicture}
+\end{frame}
+	
+	% ------------------------------------------------------------
+	% FINAL SLIDE — REFERENCES
+	% ------------------------------------------------------------
+% ------------------------------------------------------------
+% REFERENCES — BOOKS AND RESOURCES
+% ------------------------------------------------------------
+\begin{frame}{References: books and resources}
+	
+	\footnotesize
+	\vfill
+	
+	\begin{thebibliography}{9}
+		
+		\setlength{\itemsep}{0.20cm}
+		
+		\bibitem{Sullivan2015}
+		T. J. Sullivan (2015).
+		\newblock
+		\textit{Introduction to Uncertainty Quantification}.
+		\newblock
+		Springer.
+		
+		\bibitem{Smith2014}
+		R. C. Smith (2014).
+		\newblock
+		\textit{Uncertainty Quantification:
+			Theory, Implementation, and Applications}.
+		\newblock
+		SIAM.
+		
+		\bibitem{Izbicki2025}
+		R. Izbicki (2025).
+		\newblock
+		\textit{Machine Learning Beyond Point Predictions:
+			Uncertainty Quantification}.
+		\newblock
+		First edition.
+		\href{https://rafaelizbicki.com/uq4ml/}
+		{\textcolor{bristolRed}{[Open-access book]}}
+		
+		\bibitem{Cuzzolin2021}
+		F. Cuzzolin (2021).
+		\newblock
+		\textit{The Geometry of Uncertainty:
+			The Geometry of Imprecise Probabilities}.
+		\newblock
+		Springer.
+	\end{thebibliography}
+\end{frame}
+
+% ------------------------------------------------------------
+% REFERENCES — RESEARCH PAPERS
+% ------------------------------------------------------------
+\begin{frame}{References: research papers}
+	
+	\footnotesize
+	\vfill
+	
+	\begin{thebibliography}{9}
+		
+		\setbeamertemplate{bibliography item}[article]
+		\setlength{\itemsep}{0.15cm}
+		
+		\bibitem{GibbsCandes2024}
+		I. Gibbs and E. J. Cand\`es (2024).
+		\newblock
+		\textit{Conformal Inference for Online Prediction
+			with Arbitrary Distribution Shifts}.
+		\newblock
+		Journal of Machine Learning Research,
+		25(162), 1--36.
+		
+		
+		\bibitem{Avellaneda1995}
+		M. Avellaneda, A. Levy and A. Par\'as (1995).
+		\newblock
+		\textit{Pricing and Hedging Derivative Securities
+			in Markets with Uncertain Volatilities}.
+		\newblock
+		Applied Mathematical Finance, 2(2), 73--88.
+		
+		\bibitem{Xiao2012}
+		Z. Xiao, X. Yang, Y. Pang and X. Dang (2012).
+		\newblock
+		\textit{The Prediction for Listed Companies'
+			Financial Distress by Using Multiple Prediction
+			Methods with Rough Set and Dempster--Shafer
+			Evidence Theory}.
+		\newblock
+		Knowledge-Based Systems, 26, 196--206.
+
+	\end{thebibliography}
+	
+	\vfill
+	
+\end{frame}
+	
+	
+	% ============================================================
+\end{document}
